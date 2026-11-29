@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.17.0 — African and Cameroonian styles
+
+- New level F ("Level 4B", after Advanced, before Mastery): lessons f-feel, f-highlife, f-makossa, f-bikutsi, f-assiko, f-rumba, f-worship, f-capstone in five modules, each with a practice routine in routines-4.js. The first lesson needs a-afro-praise.
+- Mastery goal text no longer mentions producing songs. Test: course.test.js sweeps every lesson of the track.
+
+## 2.16.0 — Strict lesson proof
+
+- A lesson counts as proven when it is done and its Challenge has been played (or it is mastered, or came from a test-out). The next lesson unlocks only after the earlier ones are proven (`isProven` in notation.js, used by `isUnlocked`).
+- Grandfathering: new state field `strictFrom` (set when first created). Lessons finished at or before that time, or records with no date, count as proven.
+- Home shows "Play the test", the course list says what is missing, and the locked-lesson message names the lesson whose test is needed. Test: course.test.js.
+
+## 2.15.0 — Learning only: studio removed
+
+- Removed: song projects and their screens (project, perform, grid, timeline), vocal effects, loop tools, mastering, MP3 export, pitch fixing, undo history, the phone remote (lanremote.js and its screens), and the Songwriting (s-*) and Production (p-*) course tracks with lessons m-click and m-release.
+- Kept: Song Lab chord loops, Songbook, Learn from a recording, Vocal Studio, checkpoint recorder. New small file app/js/store.js holds the audio store and microphone helpers that the studio used to provide.
+- Saved data: old song projects are dropped when the app opens an old save (the state cleaner no longer keeps `songs`).
+
+## 2.14.1 — Whole-app phone remote
+
+- **lanremote.js**: two new commands, `go` (one of eight screens) and `press` (an id of 12 letters or digits); both checked on the server and again in the page.
+- **views-remote.js**: `controls()` lists the visible, enabled buttons of the current screen (not form fields, nothing in a danger zone, nothing whose
+  action or label says reset / delete / remove / import / restore / erase / clear / quit / log out), each with a short hash id. `press` clicks the
+  button whose id matches the list computed at that moment, so a made-up id does nothing. `meta.screen` carries title, status text (exercise phase,
+  instruction, note, score, recorder timer) and the button list. Nothing can be pressed while a song is recording.
+- Phone page: Song / Whole app switch, Go to grid, status box, grouped buttons. Tests: tests/e2e/remote3.test.js.
+
 ## 2.14.0 — Vocal Studio levels, checkpoints, Songbook singing, volume, rhythm, three-part harmony
 
 - **vocalgrade.js** (new, pure, unit-tested): `gradeNotes` (pitch 65% + timing 35% per note against a clock), `gradeDyn` (swell / fade / even

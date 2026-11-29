@@ -155,25 +155,60 @@ Object.assign(PIANO_ROUTINES, {
   [3, 'Record', 'Record and compare with a month ago.']
 ], r: 'A song played with your own recognisable moves.' },
 
-'m-click': { f: 'Record to a click like a session player.', b: [
-  [4, 'Click on 2 and 4', 'Metronome at half tempo on 2 and 4; play a song.'],
-  [4, 'Drop-outs', 'Use a click that drops out for 4 bars; stay in time.'],
-  [4, 'Takes', 'Record three takes of a chorus and compare timing.'],
-  [3, 'Final', 'Record one clean take.']
-], r: 'A clean take with a click on 2 and 4.' },
-
-'m-release': { f: 'Prepare a song for release.', b: [
-  [4, 'Final parts', 'Play your final keys parts for the song.'],
-  [4, 'Live version', 'Play a live version for social media: intro, chorus, ending.'],
-  [4, 'Teach it', 'Play it slowly as a tutorial for other keyboard players.'],
-  [3, 'Record', 'Record the live version.']
-], r: 'A recorded live version and a tutorial version of your song.' },
-
 'm-recital': { f: 'Mastery recital: lead a worship set.', b: [
   [4, 'Full set', 'Play your recital set from start to finish.'],
   [4, 'Weak spots', 'Repeat transitions and hard passages.'],
   [4, 'Performance', 'Play again as if in church: no stopping, full feeling.'],
   [3, 'Record', 'Record the full set.']
-], r: 'A recorded worship set played without stopping.' }
+], r: 'A recorded worship set played without stopping.' },
+
+'f-feel': { f: 'Feel twelve and six pulses in your body.', b: [
+  [4, 'Walk and clap', 'Walk a steady step. Clap the bell pattern (X . X . X X . X . X . X) against it for 2 minutes. Keep your feet steady.'],
+  [4, 'Say the pulses', 'Say one-two-three, two-two-three, three-two-three, four-two-three while you tap the beat. Then clap only the bell notes.'],
+  [4, 'Six pulses', 'Now feel 6/8: ONE two three FOUR five six. Tap your foot on ONE and FOUR for 2 minutes at 90 BPM.'],
+  [3, 'Tap test', 'Do the tap exercises at 80, then 90 and 96 BPM.']
+], r: 'The bell pattern tapped four times through at 96 without losing the foot beat.' },
+'f-highlife': { f: 'Bright highlife chords in G.', b: [
+  [4, 'Short chords', 'Play G, C, D, C in the middle of the piano. Make every chord short and light, like a guitar. 80 BPM, two beats each.'],
+  [4, 'Bass and chords', 'Add the root in the left hand on beat 1 and the 5th on beat 3. Keep the right hand bright.'],
+  [4, 'Second key', 'Play the same vamp in D (D, G, A, G). Keep the lightness.'],
+  [3, 'Listen and copy', 'Listen to a highlife song. Find the chords by ear and play along for one minute.']
+], r: 'The G and D vamps at 104 BPM, short and even.' },
+'f-makossa': { f: 'Lock into the Douala groove.', b: [
+  [4, 'Bass first', 'Set the drum beat to Makossa. Play only a moving bass line on G, C and D for 2 minutes. Feel the groove before adding chords.'],
+  [4, 'Add the stabs', 'Add short right-hand chords on the off-beats, in the gaps the bass leaves. Keep them light.'],
+  [4, 'Check by ear', 'Listen to a makossa recording. Does your stab pattern match? Change it to match what you hear.'],
+  [3, 'Challenge tempos', 'Play G, C, D, G at 96, 108 and 120 BPM.']
+], r: 'G, C, D, G at 108 BPM with the bass leading and the stabs in the gaps.' },
+'f-bikutsi': { f: 'The balafon line in 6/8.', b: [
+  [4, 'Slow figure', 'Play G A C A G E slowly, right hand. Think two groups of three. 60 BPM.'],
+  [4, 'Repeat and flow', 'Repeat the figure without stopping for 2 minutes. Keep every note even.'],
+  [4, 'With the beat', 'Set the drum beat to Bikutsi. Play the figure over it with a root on ONE and FOUR in the left hand.'],
+  [3, 'Change the chord', 'Keep the figure and change the left hand to C, then F, then G.']
+], r: 'The figure played twice, then lifted, without stopping, over the bikutsi beat.' },
+'f-assiko': { f: 'The bell and the palm-wine groove.', b: [
+  [4, 'Tap the bell', 'Tap the bell pattern for 2 minutes at 80 BPM. Say the pulses to check your place.'],
+  [4, 'Bass on the strong pulses', 'Play C in the left hand on pulse 1 and G on pulse 7. Keep the bell going in your head.'],
+  [4, 'Light chords', 'Add short right-hand chords in the gaps. Do not cover the bell.'],
+  [3, 'Beat in the app', 'Set the drum beat to Assiko and play along for two minutes.']
+], r: 'C and G chords over the Assiko beat without covering the bell.' },
+'f-rumba': { f: 'Broken-chord sebene figures.', b: [
+  [4, 'One chord at a time', 'Play C E G E on repeat, evenly, at 70 BPM. Then A C E C for Am.'],
+  [4, 'The whole cycle', 'Play C, Am, F, G with the figure, four notes each. Never stop between chords.'],
+  [4, 'Add the bass', 'Add the root in the left hand on the first note of each chord. Keep it light.'],
+  [3, 'Faster', 'Raise the tempo by 6 BPM each round. Stop when notes become uneven and stay one step below.']
+], r: 'The full C, Am, F, G figure at 96 BPM, even and without stopping.' },
+'f-worship': { f: 'Slow 12/8 worship with space.', b: [
+  [4, 'Feel the three', 'Tap four beats with three small pulses in each, slowly (54 BPM), for 2 minutes.'],
+  [4, 'Soft vamp', 'Play C, F, C, G softly, four beats each, with the sustain pedal. Change the pedal cleanly.'],
+  [4, 'Pentatonic answer', 'Over a held C, play short answers using C D E G A. Three or four notes each.'],
+  [3, 'Call and answer', 'Ask someone to sing a short line. Leave space, then answer with your line.']
+], r: 'Two minutes of soft 12/8 worship with pedal changes and a short answer line.' },
+'f-capstone': { f: 'One song in three feels.', b: [
+  [4, 'Makossa feel', 'Play G, C, D, G as a makossa groove: short stabs and a leading bass. 108 BPM, 2 minutes.'],
+  [4, 'Bikutsi feel', 'Play the same chords in 6/8 with a pentatonic figure on top. 96 BPM, 2 minutes.'],
+  [4, 'Worship feel', 'Play the chords softly in 12/8, four beats each. 56 BPM, 2 minutes.'],
+  [3, 'Record', 'Record all three feels, one after the other, and ask a listener to name each.']
+], r: 'A recording of three clearly different feels on the same four chords.' }
 
 });

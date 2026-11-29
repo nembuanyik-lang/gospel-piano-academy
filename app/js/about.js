@@ -1,8 +1,26 @@
 'use strict';
 /* ---------------------------------------------------------------- version, what's new, credits
    APP_VERSION must match "version" in package.json (a unit test checks this). */
-const APP_VERSION = '2.14.0';
+const APP_VERSION = '2.17.0';
 const CHANGES = [
+  { v: '2.17.0', title: 'New level: African and Cameroonian styles', items: [
+    'Eight new piano lessons: the 12-pulse bell and 6/8 feel, highlife, makossa, bikutsi, assiko, Congolese rumba, African worship in 12/8, and a project that plays one song in three feels.',
+    'Each lesson has a rhythm tap test, a chord or figure to play, a playing test, a quiz and a practice routine.',
+    'The patterns are starting points. Check them by ear against real players and your own band.'
+  ] },
+  { v: '2.16.0', title: 'Prove it: the next lesson opens after the playing test', items: [
+    'A lesson now needs its timed playing test (the Challenge) before the next lesson opens. The lesson page, the course list and Home all tell you when the test is the one step left.',
+    'Lessons you finished before this version stay open, so nobody loses progress.'
+  ] },
+  { v: '2.15.0', title: 'A learning app: the studio has moved out', items: [
+    'The song recording studio, song projects, mixing, mastering, MP3 export and the phone remote are removed. They live in your Music Studio app now.',
+    'The Songwriting and Production course tracks are removed. The piano, guitar, worship, advanced and mastery courses stay.',
+    'Kept: the Song Lab chord loops, the Songbook, Learn from a recording, the whole Vocal Studio (levels, checkpoints, sign-off, singing songs) and the checkpoint recorder.'
+  ] },
+  { v: '2.14.1', title: 'The phone remote now controls the whole app', items: [
+    'On the phone remote, a new "Whole app" view lets you go to any screen (Home, Course, Piano Lab, Practice, Song Lab, Voice, My progress, Profile) and press the buttons of the screen you are on.',
+    'Run a Vocal Studio exercise, a checkpoint or a Songbook piece from the phone: choose it, press Start, and see the instruction, the note you are singing and your score on the phone.',
+    'Record, count-in, undo, mute and solo, and the level meter work as before. Dangerous buttons (reset, delete, import, restore) are never offered on the phone.'] },
   { v: '2.14.0', title: 'Vocal Studio: levels, checkpoints, singing songs, volume, rhythm and harmony', items: [
     'New Levels tab: a starting test (about three minutes) decides where to begin, then six levels from First notes to Harmony. Each level has exercises with pass marks.',
     'Every level ends with a recorded checkpoint: you sing it, listen back and save the file. A teacher, pastor or music director can then sign it off, and the sign-off shows on your progress report.',
@@ -190,8 +208,6 @@ function updateText() {
   })[u.status] || '');
 }
 function aboutCard() {
-  // the MP3 maker is added by the release build; say whether this copy has it
-  setTimeout(() => { if (typeof mp3Ready === 'function') mp3Ready().then(ok => { const el = $('#mp3stat'); if (el) el.textContent = ok ? 'MP3 maker: ready.' : 'MP3 maker: not in this copy (the installed app from GitHub has it). Songs can still be saved as WAV.'; }); }, 0);
   const i = AppInfo.info, snd = Snd.info();
   return '<section class="card"><h3>Gospel Music Academy</h3><p>Version ' + esc(i ? i.version : APP_VERSION) + (i ? ' · Electron ' + esc(i.electron) + ' · ' + esc(i.platform) : ' · browser version') + '</p>' +
     '<p id="updstate" class="muted" aria-live="polite">' + updateText() + '</p>' +
@@ -201,7 +217,6 @@ function aboutCard() {
     '<section class="card"><h3>Credits</h3><ul class="tiny">' +
     (snd.credit ? '<li>' + esc(snd.credit) + '</li>' : '<li>Piano sound: built-in synthesised piano.</li>') +
     (snd.bankCredit ? '<li>' + esc(snd.bankCredit) + ' Gospel organ and rooms: modelled by Gospel Music Academy.</li>' : '<li>Instruments: built-in synthesised sounds.</li>') +
-    '<li id="mp3stat">MP3 maker: checking…</li>' +
     '<li>MP3 files are made with LAME (lamejs), under the GNU Lesser General Public License.</li>' +
     '<li>Fonts: Bricolage Grotesque, Hanken Grotesk and IBM Plex Mono, under the SIL Open Font License.</li>' +
     '<li>Lessons, songbook pieces and exercises are original to Gospel Music Academy.</li></ul></section>';

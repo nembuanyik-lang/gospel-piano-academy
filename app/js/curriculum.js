@@ -2745,703 +2745,6 @@ LESSONS.push.apply(LESSONS, WS.lessons);
 MODULES.push(...WS.modules);
 LEVELS.push({ id: 'W', name: 'Worship and ministry', title: 'Worship and ministry', goal: 'Accompany a live worship session: support a singer, build and release intensity, lift the key, follow a leader and work with a band.' });
 
-/* ===================== BATCH 5 · Songwriting =====================
-   Ideas, lyrics, progressions, melody, structure, call and response, harmony,
-   gospel song forms, arrangement and a complete-song project. Shares helpers from batches 2 and 3. */
-const SG = { lessons: [], modules: [] };
-const SL = SG.lessons;
-const mel = (notes, prompt, o) => sEx(notes, prompt, Object.assign({ range: [60, 84] }, o || {}));
-
-SL.push({
-  id: 's-ideas', cat: 'Starting a song', title: 'Finding song ideas and themes', minutes: 12, req: ['progs-keys', 'w-spontaneous'],
-  why: 'Every good song starts with one clear idea. When you have the idea, the lyrics, melody and chords have somewhere to go.',
-  objective: 'Choose a theme, write it as one sentence, and capture a first chord sketch.',
-  theory: [
-    'A song is about one thing. Ask: what do I want the listener to feel or believe when the song ends? "God is faithful." "I will not be afraid." "Come, Lord, and fill this place." That sentence is your theme, and every line should serve it.',
-    'Where ideas come from: a Bible verse or psalm, a testimony of what God has done, a prayer you have prayed, a phrase from a sermon, or a question you are wrestling with. Keep a notebook or a voice memo and collect phrases.',
-    'Gospel and worship songs are usually short and singable. A strong song has a hook: a phrase simple enough that a congregation can sing it after hearing it once or twice.',
-    'You can start from the music, too. Play a four-chord loop and see what words come. Here you will play a first sketch: I – V – vi – IV in C. Many of the world\'s best-loved songs started as a loop like that.'
-  ],
-  listen: [{ label: 'A first sketch: C, G, Am, F', spec: kchords([cT('C', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('A', 'minor', { bass: true }), cT('F', 'major', { bass: true })], { d: 1.8 }) }],
-  play: cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'Play your sketch: C, G, Am, F.'),
-  practice: [cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major')], 'Same chords, a different mood: Am, F, C, G.')],
-  apply: { text: 'Write your theme as one sentence. Then play the loop and say the sentence over it, in any rhythm. Change a word, repeat it, shorten it. When it feels natural to say on the chords, you have the first line of a hook. Save it in the Song Lab.' },
-  challenge: cExs([bassCh('C', 'major'), bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('G', 'major')], 'Challenge: a third sketch: C, Am, F, G, no hints.', { hints: false }),
-  quiz: [
-    q('A good song is about…', ['One clear idea', 'Many unrelated ideas', 'Only chords', 'Only rhythm'], 0, 'One theme gives the song direction.'),
-    q('Which is a good source of song ideas?', ['A psalm, a testimony or a prayer', 'Only other songs', 'Nothing in life', 'Only random words'], 0, 'Real faith and real life.'),
-    q('What is a hook?', ['A short phrase easy to remember and sing', 'A fast run', 'A key change', 'A drum fill'], 0, 'The part people carry home.'),
-    q('You can start a song from…', ['Words or a chord loop', 'Words only', 'Chords only', 'A recording only'], 0, 'Either door works.')
-  ]
-});
-
-SL.push({
-  id: 's-lyrics', cat: 'Starting a song', title: 'Writing lyrics that people can sing', minutes: 14, req: ['s-ideas'],
-  why: 'Lyrics for singing are not lyrics for reading. Words must be simple, natural to sing and true.',
-  objective: 'Write a four-line verse with a steady rhythm and a clear rhyme scheme, and play it over a chord loop.',
-  theory: [
-    'Keep each line short, usually six to ten syllables, and keep lines of one section about the same length. Equal lines are easy to fit to equal bars of music.',
-    'Use common rhyme patterns. AABB: lines 1 and 2 rhyme, lines 3 and 4 rhyme. ABAB: alternate. ABCB: only lines 2 and 4 rhyme, the most natural for beginners. Rhymes help memory, but never bend a sentence to force one. A near rhyme (grace, place) is fine.',
-    'Be concrete. "Your mercy is new every morning" is stronger than "Your goodness is great". Pictures and actions are easier to sing and to believe than abstract words.',
-    'Speak the line in rhythm before you sing it. Stress the important words on strong beats. If you stumble over a line, rewrite it. If you cannot sing it in one breath, shorten it.'
-  ],
-  listen: [{ label: 'Four bars, one line per bar', spec: kchords([cT('C', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('A', 'minor', { bass: true }), cT('F', 'major', { bass: true })], { d: 2.2 }) }],
-  play: cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'Play C, G, Am, F, one chord per line of your verse.'),
-  practice: [cExs([bassCh('C', 'major'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major')], 'A second verse loop: C, F, C, G.')],
-  apply: { text: 'Write four lines about your theme with an ABCB rhyme scheme. Say each line in a steady pulse over the loop. Circle any line you stumble on and rewrite it until it flows.' },
-  challenge: cExs([bassCh('F', 'major'), bassCh('C', 'major'), bassCh('D', 'minor'), bassCh('Bb', 'major')], 'Challenge: the loop in F, one chord per line: F, C, Dm, B♭, no hints.', { hints: false }),
-  quiz: [
-    q('Which rhyme scheme is ABCB?', ['Only lines 2 and 4 rhyme', 'Every line rhymes', 'No lines rhyme', 'Lines 1 and 3 rhyme'], 0, 'The most natural scheme.'),
-    q('Why keep lines about the same length?', ['They fit equal bars of music', 'They look neat', 'There is no reason', 'They rhyme better'], 0, 'Equal lines are easy to set.'),
-    q('Which line is more concrete?', ['"Your mercy is new every morning"', '"Your goodness is great"', '"Things are good"', '"God exists"'], 0, 'It paints a picture.'),
-    q('How should you test a lyric line?', ['Speak it in rhythm and sing it in one breath', 'Read it silently', 'Count the letters', 'Skip testing'], 0, 'Lyrics are for singing.')
-  ]
-});
-
-SL.push({
-  id: 's-progression', cat: 'Starting a song', title: 'Building a chord progression', minutes: 13, req: ['s-ideas', 'roman-numerals'],
-  why: 'The progression sets the mood. Knowing a few reliable ones, and what each feels like, lets you choose instead of guess.',
-  objective: 'Play four classic progressions and choose the one that fits a mood.',
-  theory: [
-    'I – V – vi – IV (C G Am F) is bright and open, the sound of countless anthems and worship songs.',
-    'vi – IV – I – V (Am F C G) is the same four chords but starting on the minor chord. It feels more reflective and yearning.',
-    'I – vi – IV – V (C Am F G) is the classic "fifties" progression: warm, nostalgic, easy to sing. I – IV – V – IV (C F G F) is simple and rootsy, common in praise and call-and-response.',
-    'Rules of thumb: start on I for confidence, start on vi for longing, use IV for lift, use V to ask a question that I answers. Always play your idea slowly and ask: does this chord fit my theme?'
-  ],
-  listen: [
-    { label: 'I – V – vi – IV', spec: kchords([cT('C', 'major'), cT('G', 'major'), cT('A', 'minor'), cT('F', 'major')], { d: 1.4 }) },
-    { label: 'vi – IV – I – V', spec: kchords([cT('A', 'minor'), cT('F', 'major'), cT('C', 'major'), cT('G', 'major')], { d: 1.4 }) },
-    { label: 'I – IV – V – IV', spec: kchords([cT('C', 'major'), cT('F', 'major'), cT('G', 'major'), cT('F', 'major')], { d: 1.4 }) }
-  ],
-  play: cExs([bassCh('C', 'major', { label: 'I' }), bassCh('A', 'minor', { label: 'vi' }), bassCh('F', 'major', { label: 'IV' }), bassCh('G', 'major', { label: 'V' })], 'Play I – vi – IV – V in C: C, Am, F, G.'),
-  practice: [
-    cExs([bassCh('C', 'major', { label: 'I' }), bassCh('F', 'major', { label: 'IV' }), bassCh('G', 'major', { label: 'V' }), bassCh('F', 'major', { label: 'IV' })], 'I – IV – V – IV: C, F, G, F.'),
-    cExs([bassCh('G', 'major', { label: 'I' }), bassCh('D', 'major', { label: 'V' }), bassCh('E', 'minor', { label: 'vi' }), bassCh('C', 'major', { label: 'IV' })], 'I – V – vi – IV in G: G, D, Em, C.')
-  ],
-  apply: { text: 'Play all four progressions on the chord loop for your theme and choose by feel. Write down the Roman numerals of the one you picked. They will help you move it to any key later.' },
-  challenge: cExs([bassCh('D', 'minor'), bassCh('Bb', 'major'), bassCh('F', 'major'), bassCh('C', 'major')], 'Challenge: vi – IV – I – V in F: Dm, B♭, F, C, no hints.', { hints: false }),
-  quiz: [
-    q('Which progression starts on the minor chord in C?', ['Am F C G', 'C G Am F', 'C Am F G', 'C F G F'], 0, 'vi – IV – I – V.'),
-    q('What does ending a phrase on V feel like?', ['A question waiting for I', 'A final answer', 'A key change', 'Silence'], 0, 'V leans toward I.'),
-    q('What is I – vi – IV – V in C?', ['C Am F G', 'C G Am F', 'Am F C G', 'C F G F'], 0, 'The fifties progression.'),
-    q('Why write the Roman numerals?', ['To move the progression to any key', 'Only for decoration', 'It changes the sound', 'No reason'], 0, 'Numbers travel between keys.')
-  ]
-});
-
-SL.push({
-  id: 's-melody-chordtones', cat: 'Melody', title: 'Melody from chord tones', minutes: 13, req: ['s-progression', 'arpeggio-major'],
-  why: 'A melody built on the notes of the chord underneath always sounds right. It is the safest way to start writing tunes.',
-  objective: 'Play short melodies that land on chord tones over C, F and G.',
-  theory: [
-    'Every chord has three safe notes: the root, 3rd and 5th. Over C: C, E, G. Over F: F, A, C. Over G: G, B, D. A melody that lands on these notes on the strong beats sounds settled.',
-    'Between those notes, add passing notes (steps from one chord tone to the next) to make it flow. Over C: E, D, C. Over F: A, G, F.',
-    'Use the "land and leave" pattern: land on a chord tone at the start of each bar, then move by step to the next one.',
-    'Start with three notes per bar, long and singable. Gospel melodies are often simple. Repeat notes. Leave space. Singers breathe.'
-  ],
-  visual: { range: [60, 84], steps: [
-    { caption: 'Chord tones of C: C E G.', hi: ['C4', 'E4', 'G4'] },
-    { caption: 'Chord tones of F: F A C.', hi: ['F4', 'A4', 'C5'] },
-    { caption: 'Chord tones of G: G B D.', hi: ['G4', 'B4', 'D5'] }
-  ] },
-  listen: [{ label: 'A melody over C, F, G, C', spec: { kind: 'notes', notes: ['E4', 'D4', 'C4', 'A4', 'G4', 'F4', 'B4', 'A4', 'G4', 'E4', 'D4', 'C4'], d: 0.4 } }],
-  play: mel(['E4', 'D4', 'C4'], 'Over C: E, D, C.'),
-  practice: [mel(['A4', 'G4', 'F4'], 'Over F: A, G, F.'), mel(['B4', 'A4', 'G4'], 'Over G: B, A, G.'), mel(['E4', 'D4', 'C4', 'A4', 'G4', 'F4', 'B4', 'A4', 'G4', 'E4', 'D4', 'C4'], 'All together over C, F, G, C: the whole tune.')],
-  apply: { text: 'Play the C, F, G, C chords with your left hand while you play this melody with your right. Then change the first note of each bar to a different chord tone and hear how the character changes.' },
-  challenge: mel(['G4', 'E4', 'C4', 'A4', 'F4', 'C4', 'D4', 'B4', 'G4', 'E4', 'D4', 'C4'], 'Challenge: a new melody over C, F, G, C: G E C, A F C, D B G, E D C, no hints.', { hints: false }),
-  quiz: [
-    q('Which notes are the chord tones of F?', ['F A C', 'F G A', 'F B D', 'F E G'], 0, 'Root, 3rd, 5th.'),
-    q('A melody that lands on chord tones sounds…', ['Settled and right', 'Always wrong', 'Random', 'Tense'], 0, 'They agree with the chord.'),
-    q('What is a passing note?', ['A step between two chord tones', 'A wrong note', 'A key change', 'A rest'], 0, 'It connects chord tones.'),
-    q('Why keep melodies simple?', ['A congregation can sing them', 'Complex is illegal', 'It is easier to record', 'There is no reason'], 0, 'Singability comes first.')
-  ]
-});
-
-SL.push({
-  id: 's-motif', cat: 'Melody', title: 'Motifs, repetition and shape', minutes: 13, req: ['s-melody-chordtones'],
-  why: 'A memorable tune is usually a short idea repeated and varied. Learning to develop one motif gives you a whole melody.',
-  objective: 'Play a short motif, repeat it, and develop it by moving it up a step and changing the ending.',
-  theory: [
-    'A motif is a short musical idea, often three to five notes. Over C: E E G E (a rhythm of repeated notes, then a leap, then a return).',
-    'Repeat it: play E E G E again. Repetition makes it memorable. Then vary it: move the motif up a step (F F A F over F), or keep the start and change the end (E E G D).',
-    'The shape of the tune matters. A phrase usually rises to a high point and falls back. Put the highest note near the end of the chorus for impact; the verse stays lower.',
-    'A call-and-answer pattern works well: a phrase that ends on an open note (D over C), answered by a phrase that ends on the home note (C).'
-  ],
-  listen: [{ label: 'Motif, repeat, vary, close', spec: { kind: 'notes', notes: ['E4', 'E4', 'G4', 'E4', 'E4', 'E4', 'G4', 'E4', 'F4', 'F4', 'A4', 'F4', 'E4', 'E4', 'G4', 'C4'], d: 0.35 } }],
-  play: mel(['E4', 'E4', 'G4', 'E4'], 'Play the motif: E E G E.'),
-  practice: [
-    mel(['E4', 'E4', 'G4', 'E4', 'E4', 'E4', 'G4', 'E4'], 'Repeat it: E E G E, E E G E.'),
-    mel(['E4', 'E4', 'G4', 'E4', 'F4', 'F4', 'A4', 'F4', 'E4', 'E4', 'G4', 'C4'], 'Develop it: motif, up a step, then a new ending.')
-  ],
-  apply: { text: 'Invent your own motif of four notes using chord tones. Play it over your progression, repeat it, move it with the chords, and end with a new last note. Record it. This is your first melody.' },
-  challenge: mel(['G4', 'G4', 'A4', 'G4', 'G4', 'G4', 'A4', 'G4', 'A4', 'A4', 'B4', 'A4', 'G4', 'G4', 'A4', 'E4'], 'Challenge: a new motif: G G A G, repeated, moved up, then closed, no hints.', { hints: false, maxMiss: 3 }),
-  quiz: [
-    q('A motif is…', ['A short musical idea', 'A key', 'A long solo', 'A rhythm only'], 0, 'Three to five notes.'),
-    q('How do you develop a motif?', ['Repeat it, move it, change the end', 'Never repeat', 'Make it longer each time', 'Change everything'], 0, 'Keep part of it each time.'),
-    q('Where should the highest note often be?', ['Near the end of the chorus', 'In the intro', 'Nowhere', 'In the verse only'], 0, 'It gives impact.'),
-    q('An "open" phrase ending…', ['Leaves a question, answered by the next phrase', 'Always ends the song', 'Is a mistake', 'Is silent'], 0, 'Call and answer.')
-  ]
-});
-
-SL.push({
-  id: 's-verse-chorus', cat: 'Structure', title: 'Verse and chorus', minutes: 14, req: ['s-motif', 's-lyrics'],
-  why: 'The verse tells and the chorus declares. Contrast between them gives a song its pull.',
-  objective: 'Play a verse and a chorus that contrast in chords, and explain how they differ.',
-  theory: [
-    'The verse carries the story or the thoughts. It is usually lower, calmer and more wordy, with a melody that stays in a small range.',
-    'The chorus carries the main message and the hook. It is higher, stronger, simpler and repeated. A listener should be able to sing it after one hearing.',
-    'Use contrast. If the verse starts on the minor chord (Am F C G), start the chorus on the major (C G Am F) and give it more volume. Or keep the same chords but raise the melody and thicken the left hand.',
-    'The lyric tells you the structure: the verse changes each time, the chorus words stay the same. That repetition is what people remember.'
-  ],
-  listen: [
-    { label: 'Verse: Am, F, C, G', spec: kchords([cT('A', 'minor', { bass: true }), cT('F', 'major', { bass: true }), cT('C', 'major', { bass: true }), cT('G', 'major', { bass: true })], { d: 1.6 }) },
-    { label: 'Chorus: C, G, Am, F', spec: kchords([cT('C', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('A', 'minor', { bass: true }), cT('F', 'major', { bass: true })], { d: 1.6 }) }
-  ],
-  play: cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major')], 'The verse: Am, F, C, G.'),
-  practice: [cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'The chorus: C, G, Am, F.'), cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'Verse into chorus: Am, F, C, G, then C, G, Am, F.')],
-  apply: { text: 'Write one verse and a chorus for your theme. The verse tells why; the chorus declares what. Play them back to back and check: does the chorus feel like an arrival?' },
-  challenge: cExs([bassCh('D', 'minor'), bassCh('Bb', 'major'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('D', 'minor'), bassCh('Bb', 'major')], 'Challenge: verse and chorus in F: Dm, B♭, F, C then F, C, Dm, B♭, no hints.', { hints: false }),
-  quiz: [
-    q('The chorus is usually…', ['Higher, stronger and repeated', 'Quieter and different every time', 'Absent', 'Only instrumental'], 0, 'It is the main statement.'),
-    q('The verse usually…', ['Tells the story and changes each time', 'Repeats exactly', 'Has no words', 'Is the highest part'], 0, 'New words each time.'),
-    q('How can you contrast verse and chorus?', ['Start on a different chord, raise the melody, thicken the sound', 'Make them identical', 'Change the title', 'Stop playing'], 0, 'Contrast gives pull.'),
-    q('Why repeat the chorus words?', ['They become what people remember', 'To save time', 'It is a mistake', 'To confuse'], 0, 'Repetition builds memory.')
-  ]
-});
-
-SL.push({
-  id: 's-prechorus-bridge', cat: 'Structure', title: 'Pre-chorus, bridge, intro and outro', minutes: 14, req: ['s-verse-chorus'],
-  why: 'These smaller sections steer the energy: they build to the chorus, change the view in the middle and bring the song home.',
-  objective: 'Play a pre-chorus that builds, a bridge that changes colour, and know when to use an intro and outro.',
-  theory: [
-    'The pre-chorus sits between verse and chorus and builds tension. It often ends on V so the chorus feels like a release: F, G, F, G in C, or Dm, F, G, G.',
-    'The bridge appears once, after the second chorus, to give a new view. It uses different chords or a different feel, often starting on a chord not used before (vi or IV) and ending on V to lead back to the final chorus.',
-    'The intro sets the key and mood. Use the chorus chords, a turnaround or a sus vamp from the arranging lessons. The outro ends the song: repeat the chorus line, slow down, or finish with an Amen.',
-    'Not every song needs all of these. Add a section only if it does a job: build, contrast, or close.'
-  ],
-  listen: [
-    { label: 'Pre-chorus: Dm, F, G, G', spec: kchords([cT('D', 'minor', { bass: true }), cT('F', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('G', 'major', { bass: true })], { d: 1.4 }) },
-    { label: 'Bridge: F, G, Am, G', spec: kchords([cT('F', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('A', 'minor', { bass: true }), cT('G', 'major', { bass: true })], { d: 1.4 }) }
-  ],
-  play: cExs([bassCh('D', 'minor'), bassCh('F', 'major'), bassCh('G', 'major'), bassCh('G', 'sus4')], 'The pre-chorus: Dm, F, G, Gsus4. It leans toward the chorus.'),
-  practice: [cExs([bassCh('F', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('G', 'major')], 'The bridge: F, G, Am, G.'), cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('F', 'major'), bassCh('C', 'major')], 'A simple outro: C, G, F, C.')],
-  apply: { text: 'Add a pre-chorus to your song and mark where it builds. Check: does it end on V so the chorus feels like a release? Then write a two-line bridge that says the same truth from a new angle.' },
-  challenge: cExs([bassCh('G', 'major'), bassCh('C', 'major'), bassCh('D', 'major'), bassCh('E', 'minor'), bassCh('D', 'major'), bassCh('D', 'sus4'), bassCh('D', 'major')], 'Challenge: in G: G, C, D, Em, D, Dsus4, D, no hints.', { hints: false }),
-  quiz: [
-    q('What does a pre-chorus do?', ['Builds tension toward the chorus', 'Ends the song', 'Changes key', 'Repeats the intro'], 0, 'It ends on V and leans in.'),
-    q('How often does a bridge appear?', ['Usually once, after the second chorus', 'Every line', 'Never', 'Before the intro'], 0, 'A new view.'),
-    q('What should an intro do?', ['Set the key and mood', 'Hide the key', 'Change the lyrics', 'Be as long as possible'], 0, 'It tells the room what is coming.'),
-    q('When should you add a section?', ['When it has a job to do', 'Always', 'Never', 'To fill time'], 0, 'Build, contrast or close.')
-  ]
-});
-
-SL.push({
-  id: 's-callresponse', cat: 'Gospel forms', title: 'Call and response', minutes: 13, req: ['s-motif', 'g-fills'],
-  why: 'Call and response is at the heart of gospel. A leader sings a line, the people answer, and the whole room becomes part of the song.',
-  objective: 'Write and play a call line and an answer line, and shape them over a vamp.',
-  theory: [
-    'The call is a line sung by the leader; the response is the answer sung by the group or played by the piano. The call ends open, the response closes.',
-    'Keep the call short and strong, and the response even shorter and always the same, such as "Hallelujah" or "Yes, Lord". A repeated response lets the whole congregation join.',
-    'On piano, answer the singer with a short fill from the pentatonic, landing on a chord tone. Over C: E G A G E.',
-    'Build the vamp on one or two chords so the call can be changed freely. The groove stays steady while the leader improvises.'
-  ],
-  listen: [{ label: 'Call (open), response (closed)', spec: { kind: 'notes', notes: ['E4', 'G4', 'A4', 'G4', 'D4', 'E4', 'G4', 'E4', 'D4', 'C4'], d: 0.4 } }],
-  play: mel(['E4', 'G4', 'A4', 'G4', 'D4'], 'The call, ending open on D: E, G, A, G, D.'),
-  practice: [mel(['E4', 'G4', 'E4', 'D4', 'C4'], 'The response, closing on C: E, G, E, D, C.'), mel(['E4', 'G4', 'A4', 'G4', 'D4', 'E4', 'G4', 'E4', 'D4', 'C4'], 'Call and response together.')],
-  apply: { text: 'Loop C and F on the piano. Sing or play a short line, then answer it with the same response every time. Teach it to a friend and let them sing the response.' },
-  challenge: mel(['G4', 'A4', 'C5', 'A4', 'G4', 'E4', 'G4', 'E4', 'D4', 'C4'], 'Challenge: a new call and response: G A C A G, then E G E D C, no hints.', { hints: false }),
-  quiz: [
-    q('The call usually ends…', ['Open, waiting for the answer', 'Closed', 'On silence', 'On a key change'], 0, 'It asks for a response.'),
-    q('Why keep the response short and repeated?', ['So everyone can join in', 'To save time', 'It is easier to write', 'No reason'], 0, 'A simple response invites participation.'),
-    q('What can the piano do after a sung line?', ['Answer with a short fill', 'Play over it', 'Stop', 'Change key'], 0, 'Answer, never compete.'),
-    q('Why use a one- or two-chord vamp?', ['The call can change freely over a steady groove', 'It is the law', 'To be simple', 'No reason'], 0, 'The groove stays steady.')
-  ]
-});
-
-SL.push({
-  id: 's-harmony', cat: 'Gospel forms', title: 'Harmony and background vocals', minutes: 14, req: ['s-melody-chordtones', 'g-closed-open'],
-  why: 'Stacked voices make a song feel big. Even two parts, a melody and a harmony a third away, change the sound.',
-  objective: 'Play a melody with a harmony line a third below, and understand how backing vocals fit.',
-  theory: [
-    'Harmony means singing or playing a second note against the melody. The easiest and sweetest choice is a third below: for the melody E G A G E in C, the harmony is C E F E C.',
-    'Keep the harmony on notes of the chord or the scale, and move in the same direction as the melody. Where the melody lands on a chord tone, the harmony should land on a chord tone too.',
-    'Background vocals ("backups") can sing in thirds, hold long chord notes (ooh, ahh), or echo the hook. Write them as a separate line and keep them quieter than the lead.',
-    'To check a harmony line, play the melody with the right hand and the harmony with the left, and listen for notes that clash.'
-  ],
-  listen: [
-    { label: 'Melody', spec: { kind: 'notes', notes: ['E4', 'G4', 'A4', 'G4', 'E4'], d: 0.5 } },
-    { label: 'Harmony a third below', spec: { kind: 'notes', notes: ['C4', 'E4', 'F4', 'E4', 'C4'], d: 0.5 } }
-  ],
-  play: mel(['E4', 'G4', 'A4', 'G4', 'E4'], 'The melody: E G A G E.'),
-  practice: [mel(['C4', 'E4', 'F4', 'E4', 'C4'], 'The harmony a third below: C E F E C.'), mel(['A4', 'G4', 'F4', 'E4', 'D4'], 'A descending melody: A G F E D.'), mel(['F4', 'E4', 'D4', 'C4', 'B3'], 'And its harmony a third below: F E D C B.', { range: [59, 84] })],
-  apply: { text: 'Record the melody on one track, then play the harmony while listening back. Do the notes blend? Where they clash, move the harmony to the nearest chord tone.' },
-  challenge: mel(['G4', 'A4', 'C5', 'A4', 'G4'], 'Challenge: the melody G A C A G; then try E F A F E as its harmony, no hints.', { hints: false }),
-  quiz: [
-    q('A harmony a third below E is…', ['C', 'G', 'D', 'F'], 0, 'E, D, C: a third below.'),
-    q('Harmony should usually move…', ['In the same direction as the melody', 'Opposite always', 'Never', 'Randomly'], 0, 'Parallel motion sounds smooth.'),
-    q('Background vocals should be…', ['Quieter than the lead', 'Louder than the lead', 'Silent', 'The only part'], 0, 'They support the lead.'),
-    q('What can backup singers sing?', ['Thirds, held notes or echoes of the hook', 'Only the melody', 'Nothing', 'Only the bass'], 0, 'Add colour without crowding.')
-  ]
-});
-
-SL.push({
-  id: 's-gospel-form', cat: 'Gospel forms', title: 'Gospel, praise and worship forms', minutes: 13, req: ['s-prechorus-bridge', 's-callresponse'],
-  why: 'Different types of songs do different jobs. Knowing the form tells you how to write and how to arrange.',
-  objective: 'Recognise and write the three common forms: worship song, praise song and gospel vamp song.',
-  theory: [
-    'Worship song: slower, personal, often addressed to God ("You are…"). Form: verse, chorus, verse, chorus, bridge, chorus. The bridge builds, then the song settles.',
-    'Praise song: fast, joyful, declaring ("We shout…"). Form: short verse, big chorus, repeated. Rhythmic hooks, call and response and handclaps are common.',
-    'Gospel vamp song: a short verse leads to a vamp, a repeated section that grows in energy as the leader improvises. The vamp can run for minutes. Key changes often lift the vamp.',
-    'Choose the form before you write. A praise song with a long wordy verse feels heavy; a worship song with no space feels rushed.'
-  ],
-  listen: [
-    { label: 'Worship feel: slow loop', spec: kchords([cT('C', 'add9'), cT('G', 'major'), cT('A', 'm7'), cT('F', 'add9')], { d: 2.2 }) },
-    { label: 'Vamp: C and F', spec: kchords([cT('C', 'major', { bass: true }), cT('F', 'major', { bass: true }), cT('C', 'major', { bass: true }), cT('F', 'major', { bass: true })], { d: 1.2 }) }
-  ],
-  play: cExs([bassCh('C', 'add9'), bassCh('G', 'major'), bassCh('A', 'm7'), bassCh('F', 'add9')], 'A worship loop: Cadd9, G, Am7, Fadd9.'),
-  practice: [cExs([bassCh('C', 'major'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major')], 'A vamp that lifts: C, F, C, F, C, G.')],
-  apply: { text: 'Choose a form for your song and write it on a card: sections in order, with a tempo and a feel. Keep the card as your map while you write.' },
-  challenge: cExs([bassCh('G', 'add9'), bassCh('D', 'major'), bassCh('E', 'm7'), bassCh('C', 'add9')], 'Challenge: a worship loop in G: Gadd9, D, Em7, Cadd9, no hints.', { hints: false }),
-  quiz: [
-    q('A vamp is…', ['A repeated section that can grow in energy', 'A fixed short ending', 'A silent bar', 'A key signature'], 0, 'The leader improvises over it.'),
-    q('Worship songs are usually…', ['Slower and personal', 'Fast and shouted', 'Always instrumental', 'Without lyrics'], 0, 'Often addressed to God.'),
-    q('Praise songs often use…', ['Rhythmic hooks and call and response', 'Only whispered words', 'No chorus', 'Only minor keys'], 0, 'They invite participation.'),
-    q('Why choose the form first?', ['It guides the writing', 'It avoids work', 'It changes the key', 'No reason'], 0, 'A map before the walk.')
-  ]
-});
-
-SL.push({
-  id: 's-arrangement', cat: 'Finishing', title: 'Song arrangement: the dynamic map', minutes: 13, req: ['s-gospel-form', 'w-build'],
-  why: 'A song has a shape in time. An arrangement tells each player what to do in each section, so the energy rises and falls on purpose.',
-  objective: 'Plan a dynamic map and play a section sequence that follows it.',
-  theory: [
-    'A dynamic map lists each section and its energy from 1 (quiet) to 5 (full). For example: intro 1, verse 1 = 2, chorus = 4, verse 2 = 3, chorus = 4, bridge = 3 building to 5, final chorus = 5, outro = 1.',
-    'Tools for raising energy: more instruments, higher register, thicker voicings, a faster rhythm, louder dynamics, a key change. Tools for lowering it: fewer notes, lower register, space, sustained chords.',
-    'Do not start at 5. The listener needs somewhere to go. Save your biggest moment for the last chorus, or a key change into it.',
-    'Write the map before you rehearse. A band can follow a map; they cannot follow "just feel it".'
-  ],
-  listen: [{ label: 'Quiet verse to full chorus', spec: kv([vc('a', ['C4', 'E4', 'G4']), vc('b', ['G3', 'B3', 'D4']), vc('c', ['C3', 'G3', 'C4', 'E4', 'G4']), vc('d', ['C2', 'C3', 'G3', 'C4', 'E4', 'G4', 'C5'])], 2) }],
-  play: vEx([wPad('Verse (energy 2)', ['C4', 'E4', 'G4']), wPad('Chorus (energy 4)', ['C3', 'G3', 'C4', 'E4', 'G4']), wPad('Final chorus (energy 5)', ['C2', 'C3', 'G3', 'C4', 'E4', 'G4', 'C5'])], 'Play the same chord at three energy levels.', { range: [36, 84] }),
-  practice: [cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('D', 'major'), bassCh('A', 'major'), bassCh('B', 'minor'), bassCh('G', 'major')], 'The whole map: verse, chorus, then a lifted final chorus in D: Am, F, C, G, C, G, Am, F, then D, A, Bm, G.', { range: [47, 72] })],
-  apply: { text: 'Draw your dynamic map on paper: a line that rises and falls over the sections. Mark the bridge and the final chorus. Play your song with it in front of you.' },
-  challenge: cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('D', 'major'), bassCh('A', 'major'), bassCh('B', 'minor'), bassCh('G', 'major')], 'Challenge: chorus in C, then lift to D: C, G, Am, F, D, A, Bm, G, no hints.', { hints: false, range: [47, 72] }),
-  quiz: [
-    q('Why not start a song at full energy?', ['The listener needs somewhere to go', 'It is illegal', 'The bass is quiet', 'It breaks the piano'], 0, 'Build to the peak.'),
-    q('Which is a way to raise energy?', ['Higher register, thicker voicing, key change', 'Fewer notes', 'Silence', 'Lower register only'], 0, 'Add weight, height or lift.'),
-    q('Where is the biggest moment usually?', ['The final chorus', 'The first verse', 'The intro', 'Nowhere'], 0, 'Save it.'),
-    q('What is a dynamic map?', ['A list of sections with planned energy', 'A map of the church', 'A key chart', 'A lyric sheet'], 0, 'It guides the band.')
-  ]
-});
-
-SL.push({
-  id: 's-capstone', cat: 'Project', title: 'Songwriting project: write a complete song', minutes: 25, req: ['s-verse-chorus', 's-prechorus-bridge', 's-harmony', 's-arrangement', 's-gospel-form'],
-  why: 'This is where you put everything together: an original song with a theme, structure, melody and arrangement.',
-  objective: 'Write and play a complete short song: verse, pre-chorus, chorus and bridge.',
-  theory: [
-    'Step 1: Theme. Write one sentence. Step 2: Form. Choose worship, praise or vamp. Step 3: Chord loop. Use a progression from this track. Step 4: Verse melody from chord tones with a small range. Step 5: Chorus with the hook, higher and stronger. Step 6: Pre-chorus and bridge only if they do a job. Step 7: Map the dynamics.',
-    'Here is a model in C. Verse: Am, F, C, G. Pre-chorus: Dm, F, G, Gsus4. Chorus: C, G, Am, F. Bridge: F, G, Am, G. Final chorus lifted to D: D, A, Bm, G.',
-    'Rehearse in pieces, then in order. Record a rough version on your phone, even with only piano and voice. Play it for someone and ask which line they remember.',
-    'A finished imperfect song teaches more than a perfect unfinished one. Complete a draft, then improve it.'
-  ],
-  listen: [{ label: 'The model: verse, pre-chorus, chorus', spec: kchords([cT('A', 'minor'), cT('F', 'major'), cT('C', 'major'), cT('G', 'major'), cT('D', 'minor'), cT('F', 'major'), cT('G', 'major'), cT('G', 'sus4'), cT('C', 'major'), cT('G', 'major'), cT('A', 'minor'), cT('F', 'major')], { d: 1.2 }) }],
-  play: cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major')], 'Part 1: the verse: Am, F, C, G.'),
-  practice: [
-    cExs([bassCh('D', 'minor'), bassCh('F', 'major'), bassCh('G', 'major'), bassCh('G', 'sus4')], 'Part 2: the pre-chorus: Dm, F, G, Gsus4.'),
-    cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'Part 3: the chorus: C, G, Am, F.'),
-    cExs([bassCh('F', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('G', 'major')], 'Part 4: the bridge: F, G, Am, G.')
-  ],
-  apply: { text: 'Now make it yours. Replace the model chords and words with your own. Write the verse words, the hook and the bridge line. Record it start to finish and play it for two people. Note what they remember. That is the next thing to improve.' },
-  challenge: cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('D', 'minor'), bassCh('F', 'major'), bassCh('G', 'major'), bassCh('G', 'sus4'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'Challenge: verse, pre-chorus and chorus straight through, no hints.', { hints: false }),
-  quiz: [
-    q('What is the first step in writing a song?', ['Write the theme as one sentence', 'Record the drums', 'Choose the font', 'Buy a keyboard'], 0, 'Everything serves the theme.'),
-    q('Which section usually carries the hook?', ['The chorus', 'The intro only', 'The verse only', 'The count-in'], 0, 'It is repeated.'),
-    q('What does a pre-chorus usually end on?', ['V (or a sus on V)', 'I always', 'vi', 'Nothing'], 0, 'It leans into the chorus.'),
-    q('Why record a rough version?', ['To hear it as a listener would', 'To avoid practice', 'To sell it', 'No reason'], 0, 'Your ears learn from playback.'),
-    q('What is better than a perfect unfinished song?', ['A finished imperfect draft', 'Another idea', 'A longer intro', 'A new key'], 0, 'Finishing teaches.')
-  ]
-});
-
-SG.modules = [
-  { id: 's-start', level: 'S', title: 'Starting a song', blurb: 'Ideas, lyrics and chord progressions.', lessons: ['s-ideas', 's-lyrics', 's-progression'] },
-  { id: 's-melody', level: 'S', title: 'Melody', blurb: 'Chord tones, motifs and shape.', lessons: ['s-melody-chordtones', 's-motif'] },
-  { id: 's-struct', level: 'S', title: 'Structure', blurb: 'Verse, chorus, pre-chorus, bridge, intro and outro.', lessons: ['s-verse-chorus', 's-prechorus-bridge'] },
-  { id: 's-gospel', level: 'S', title: 'Gospel forms', blurb: 'Call and response, harmony and the main song forms.', lessons: ['s-callresponse', 's-harmony', 's-gospel-form'] },
-  { id: 's-finish', level: 'S', title: 'Finishing a song', blurb: 'Arrangement and a complete song project.', lessons: ['s-arrangement', 's-capstone'] }
-];
-LESSONS.push.apply(LESSONS, SG.lessons);
-MODULES.push(...SG.modules);
-LEVELS.push({ id: 'S', name: 'Songwriting', title: 'Songwriting', goal: 'Take a theme to a finished song: lyrics, chords, melody, structure, harmony and arrangement.' });
-
-/* ===================== BATCH 6 · Music production =====================
-   DAW basics, MIDI, instruments, recording, drums, bass, pads and strings, arrangement,
-   vocals, EQ, compression and effects, mixing, mastering and a production project.
-   The app cannot host a DAW, so each lesson pairs real playing or timing practice with the concepts. */
-const PR = { lessons: [], modules: [] };
-const PL = PR.lessons;
-const tp = (bpm, pattern, prompt, o) => Object.assign({ type: 'tap', bpm, bpb: 4, pattern, prompt }, o || {});
-const bs = (notes, prompt, o) => sEx(notes, prompt, Object.assign({ range: [36, 60] }, o || {}));
-const e8 = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5];
-
-PL.push({
-  id: 'p-daw', cat: 'Foundations', title: 'What a DAW is: tracks, tempo and the grid', minutes: 12, req: ['w-capstone', 'rhythm-patterns'],
-  why: 'A DAW (digital audio workstation) is your studio. Once you understand tracks, tempo and the grid, every program looks familiar.',
-  objective: 'Explain tracks, regions, tempo and the grid, and play steadily against a click.',
-  theory: [
-    'A DAW is software for recording, editing, arranging and mixing music. Examples include GarageBand, Logic, Ableton Live, FL Studio, Reaper, Cakewalk and BandLab. They all share the same ideas, so learn the ideas, not one button layout.',
-    'A project is made of tracks. Each track holds one instrument or voice. A track holds regions (also called clips): pieces of recorded audio or MIDI placed on a timeline. You can move, cut, copy and loop regions.',
-    'The tempo (BPM) and time signature set the grid: the lines marking beats and bars. When you record to the click and the grid matches your tempo, you can edit by bar and beat.',
-    'Set the tempo before you record. Changing it later is possible, but easier to avoid. The most important skill for recording is steady time. Practise with the metronome below.'
-  ],
-  listen: [{ label: 'A click at 90 BPM', spec: { kind: 'metro', bpm: 90, bars: 2 } }, { label: 'A click at 70 BPM', spec: { kind: 'metro', bpm: 70, bars: 2 } }],
-  play: tp(90, [1, 1, 1, 1, 1, 1, 1, 1], 'After the count-in, tap on every click, as if recording against the grid.'),
-  practice: [tp(70, [2, 2, 2, 2], 'Slower: tap on beats 1 and 3 at 70 BPM.')],
-  apply: { text: 'Open any DAW (GarageBand and BandLab are free). Create a new project, set the tempo to 80, turn on the metronome and record eight bars of one chord. Zoom in and see how close each chord lands to the grid lines.' },
-  challenge: tp(100, [1, 1, 1, 1, 1, 1, 1, 1], 'Challenge: 100 BPM with a tighter window.', { tol: 0.14 }),
-  quiz: [
-    q('What is a DAW?', ['Software for recording, editing, arranging and mixing', 'A kind of microphone', 'A piano model', 'A file format'], 0, 'Digital audio workstation.'),
-    q('What is a region (or clip)?', ['A piece of audio or MIDI on a track', 'A mixing plugin', 'A tempo', 'A cable'], 0, 'You can move, cut and loop regions.'),
-    q('Why set the tempo before recording?', ['So the grid matches your performance', 'It makes the sound brighter', 'It is required by law', 'No reason'], 0, 'Editing by bar and beat depends on it.'),
-    q('What is the grid?', ['Lines marking beats and bars', 'A type of reverb', 'A mic position', 'A file folder'], 0, 'It keeps edits in time.')
-  ]
-});
-
-PL.push({
-  id: 'p-midi', cat: 'Foundations', title: 'MIDI: notes as data', minutes: 13, req: ['p-daw'],
-  why: 'MIDI is the language between your keyboard and every virtual instrument. Understanding it lets you edit a performance after you play it.',
-  objective: 'Explain note, velocity, length and quantize, and play MIDI-style note patterns accurately.',
-  theory: [
-    'MIDI does not record sound. It records instructions: which note, when it starts, how long it lasts, and how hard it was played (velocity, from 1 to 127). A virtual instrument turns those instructions into sound.',
-    'Because MIDI is data, you can fix mistakes without playing again: change a wrong note, move a note in time, change its length or velocity, or swap the sound entirely. Audio cannot be changed so freely.',
-    'Quantize snaps notes to the grid. Full quantize can sound robotic; use partial quantize or leave it off on emotional piano parts. Human timing is part of the feeling.',
-    'In the app, middle C is MIDI note 60. The 88 keys of a piano are notes 21 to 108. Your keyboard sends velocity as well, so play with real dynamics: gentle on verses, firm on choruses.'
-  ],
-  listen: [{ label: 'The same notes, gently then firmly', spec: { kind: 'notes', notes: ['C4', 'E4', 'G4', 'C5', 'G4', 'E4', 'C4'], d: 0.4 } }],
-  play: sEx(['C4', 'E4', 'G4', 'C5'], 'Play a simple MIDI part: C E G C.', { range: [60, 84] }),
-  practice: [sEx(['C4', 'E4', 'G4', 'C5', 'G4', 'E4', 'C4'], 'Up and back down: C E G C G E C.', { range: [60, 84] })],
-  apply: { text: 'In your DAW, record the notes you just played with a piano instrument. Open the piano roll and look at each note. Move one note off the grid and then quantize it back. Change the velocity of one note and listen.' },
-  challenge: sEx(['E4', 'G4', 'C5', 'G4', 'E4', 'D4', 'F4', 'A4', 'F4', 'D4'], 'Challenge: E G C G E, then D F A F D, no hints.', { hints: false, range: [60, 84] }),
-  quiz: [
-    q('What does MIDI record?', ['Instructions: note, timing, length and velocity', 'The actual sound', 'The room acoustics', 'Only lyrics'], 0, 'It is data, not sound.'),
-    q('What is velocity?', ['How hard a note was played', 'How fast the song is', 'The note length', 'The volume knob'], 0, 'A value from 1 to 127.'),
-    q('What does quantize do?', ['Snaps notes to the grid', 'Raises the pitch', 'Adds reverb', 'Records audio'], 0, 'Use it gently on expressive parts.'),
-    q('What is MIDI note 60?', ['Middle C', 'The lowest key', 'The highest key', 'A sharp'], 0, 'C4 in this app.')
-  ]
-});
-
-PL.push({
-  id: 'p-instruments', cat: 'Foundations', title: 'Virtual instruments and choosing sounds', minutes: 13, req: ['p-midi', 'g-closed-open'],
-  why: 'The sound you choose shapes the whole song. A great performance on a poor sound can fall flat.',
-  objective: 'Choose a sound that fits a song, and play a part that suits it.',
-  theory: [
-    'A virtual instrument (a plugin or built-in sound) turns MIDI into sound. Common kinds: acoustic piano, electric piano (Rhodes, Wurlitzer), organ (Hammond B3 is a gospel standard), synth pads, strings and synth leads.',
-    'Choose for the song. Acoustic piano: ballads and worship. Electric piano: warm, soulful grooves. Organ: sustained gospel chords and swells. Pads: wide atmosphere under quiet moments.',
-    'Match the playing to the sound. A piano rewards touch and space. An organ rewards held chords and swells. A pad needs very few changes. If a part feels wrong, try changing the sound before changing the notes.',
-    'Layering: two sounds together (piano plus a soft pad) add width. Keep the layers different in tone, and keep one clearly in front.'
-  ],
-  listen: [{ label: 'The same chords, wide and gentle', spec: kv([vc('a', ['C3', 'G3', 'E4', 'G4']), vc('b', ['F2', 'C3', 'A3', 'C4', 'F4']), vc('c', ['G2', 'D3', 'B3', 'D4', 'G4'])], 2.4) }],
-  play: vEx([wPad('C', ['C3', 'G3', 'E4', 'G4']), wPad('F', ['F2', 'C3', 'A3', 'C4', 'F4']), wPad('G', ['G2', 'D3', 'B3', 'D4', 'G4'])], 'Play a part that suits a pad or organ: C, F, G as held chords.'),
-  practice: [vEx([wPad('Am', ['A2', 'E3', 'C4', 'E4']), wPad('F', ['F2', 'C3', 'A3', 'C4', 'F4']), wPad('C', ['C3', 'G3', 'E4', 'G4']), wPad('G', ['G2', 'D3', 'B3', 'D4', 'G4'])], 'Another held part: Am, F, C, G.')],
-  apply: { text: 'Load three sounds on one track: an acoustic piano, an electric piano and an organ. Play the same four chords with each. Write one word for the feeling of each. Choose the one that fits your song.' },
-  challenge: vEx([wPad('G', ['G2', 'D3', 'B3', 'D4', 'G4']), wPad('D', ['D3', 'A3', 'F#4', 'A4']), wPad('Em', ['E2', 'B2', 'G3', 'B3', 'E4']), wPad('C', ['C3', 'G3', 'E4', 'G4'])], 'Challenge: G, D, Em, C as held chords, no hints.', { hints: false }),
-  quiz: [
-    q('Which instrument is a gospel standard for sustained chords and swells?', ['Hammond-style organ', 'Triangle', 'Flute solo', 'Snare drum'], 0, 'The B3 organ is classic.'),
-    q('If a part feels wrong, what is worth trying first?', ['A different sound', 'Deleting the song', 'Playing faster', 'Adding more notes'], 0, 'Sound and part must match.'),
-    q('What does layering do?', ['Adds width and richness', 'Mutes the track', 'Changes the key', 'Removes noise'], 0, 'Keep one layer in front.'),
-    q('Which sound suits a quiet worship moment?', ['A soft pad or piano', 'A loud synth lead', 'A drum solo', 'A siren'], 0, 'Match the mood.')
-  ]
-});
-
-PL.push({
-  id: 'p-record-piano', cat: 'Recording', title: 'Recording piano', minutes: 14, req: ['p-instruments', 'p-daw'],
-  why: 'A good recording starts at the source: a relaxed performance, in time, captured clean.',
-  objective: 'Prepare a take: count in, play against the click, keep the chords even, and know how to choose between takes.',
-  theory: [
-    'Before recording, set the tempo, turn on a count-in of one bar, check your sound, and set the input level. If you record MIDI, there is no level problem. If you record audio (an acoustic piano, a microphone), watch the meter: peaks around −12 to −6 dB, never reaching 0 dB (clipping).',
-    'Play the whole song, not tiny pieces, so it feels like music. Record several takes. Do not stop for small errors: finish the take and compare afterwards.',
-    'Play with the click, but listen to yourself. Keep your chords even in volume. Rushing is common when nervous: if you speed up, slow down and relax your shoulders.',
-    'Choose the best take by feel, not perfection. Fix small mistakes by editing MIDI notes or by combining the best parts of different takes (comping).'
-  ],
-  listen: [{ label: 'Click, then four chords', spec: { kind: 'metro', bpm: 80, bars: 2 } }],
-  play: tp(80, [1, 1, 1, 1, 1, 1, 1, 1], 'Tap along at 80 BPM like a recording count-in: steady and relaxed.'),
-  practice: [cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'Play C, G, Am, F evenly, as if recording a take.')],
-  apply: { text: 'Record three takes of the same eight bars. Listen back with eyes closed. Which take feels best? Mark why. That is your standard for the next recording.' },
-  challenge: cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('F', 'major'), bassCh('C', 'major')], 'Challenge: C, G, Am, F, C, G, F, C straight through, no hints.', { hints: false }),
-  quiz: [
-    q('What is clipping?', ['The signal hitting 0 dB and distorting', 'Cutting a region', 'A kind of reverb', 'A tempo change'], 0, 'Keep peaks lower.'),
-    q('A sensible recording peak level is…', ['Around −12 to −6 dB', 'Always 0 dB', 'Above 0 dB', 'There is no limit'], 0, 'Leave headroom.'),
-    q('Why record the whole song?', ['It feels like music, not pieces', 'It is faster', 'It saves storage', 'No reason'], 0, 'Flow matters.'),
-    q('What is comping?', ['Combining the best parts of different takes', 'Compressing audio', 'Composing a song', 'Changing key'], 0, 'Pick the best moments.')
-  ]
-});
-
-PL.push({
-  id: 'p-drums', cat: 'Rhythm section', title: 'Programming drums', minutes: 14, req: ['p-midi', 'rhythm-patterns'],
-  why: 'Drums give a song its heartbeat. A simple, steady pattern played with feeling beats a busy one.',
-  objective: 'Describe a basic gospel drum pattern and tap the kick and hi-hat rhythms in time.',
-  theory: [
-    'The core of a drum kit is the kick (low, on strong beats), the snare (sharp, on beats 2 and 4, the backbeat) and the hi-hat (steady pulse, often eighth notes). Add toms for fills and cymbals for crashes at section changes.',
-    'A basic 4/4 pattern: kick on beats 1 and 3, snare on 2 and 4, hi-hat on every eighth note. Slow gospel ballads often use a 6/8 feel with a kick on 1, a snare on 4 of six, and hi-hat on every eighth note.',
-    'In your DAW, program drums on a grid of 16 steps per bar (sixteenth notes). Start simple. Then vary the velocity: soft hi-hats on the off-beats, firm on the beats. Add a fill at the end of every four or eight bars.',
-    'Drums should serve the song: sparse in verses, fuller in the chorus. Silence is a drum fill too.'
-  ],
-  listen: [{ label: 'Eighth-note pulse (the hi-hat)', spec: { kind: 'rhythm', pattern: e8, bpm: 80, note: 76 } }, { label: 'Kick on 1, the "and" of 2, and 4', spec: { kind: 'rhythm', pattern: [1.5, 1.5, 1], bpm: 80, note: 48 } }],
-  play: tp(70, e8, 'Tap the hi-hat: eight eighth notes at 70 BPM.'),
-  practice: [tp(70, [1.5, 1.5, 1], 'Tap the kick pattern: beat 1, the "and" of 2, then beat 4.'), tp(80, [1, 0.5, 0.5, 1, 1], 'A mixed pattern at 80 BPM.')],
-  apply: { text: 'Program a one-bar pattern in your DAW with kick on 1 and 3, snare on 2 and 4 and hi-hat in eighths. Loop it. Then lower the velocity of every second hi-hat note and hear the groove breathe.' },
-  challenge: tp(90, [1.5, 0.5, 1, 1, 1.5, 0.5, 1, 1], 'Challenge: a syncopated two-bar rhythm at 90 BPM, no hints.', { tol: 0.15 }),
-  quiz: [
-    q('On which beats does the snare usually fall in 4/4?', ['2 and 4', '1 and 3', 'Only 1', 'Every eighth note'], 0, 'The backbeat.'),
-    q('The hi-hat usually plays…', ['A steady pulse, often eighth notes', 'Only on beat 1', 'Only at the end', 'Never'], 0, 'It keeps time.'),
-    q('How many steps are in a one-bar 16-step grid?', ['16 sixteenth notes', '8 quarter notes', '4 eighth notes', '32 beats'], 0, 'Four per beat, four beats.'),
-    q('How should drums change from verse to chorus?', ['Sparse in verses, fuller in the chorus', 'Identical always', 'Louder in verses', 'Silent in the chorus'], 0, 'Build with the song.')
-  ]
-});
-
-PL.push({
-  id: 'p-groove', cat: 'Rhythm section', title: 'Groove, swing and feel', minutes: 13, req: ['p-drums', 'comping-rhythms'],
-  why: 'Two programs can play the same notes and one will feel alive. The difference is groove: tiny shifts in timing and volume.',
-  objective: 'Describe how velocity, swing and timing create feel, and tap syncopated rhythms in time.',
-  theory: [
-    'Groove is the feel of the rhythm. It comes from three things: velocity (some notes louder), timing (some notes slightly early or late) and length (short or long notes).',
-    'Swing delays the off-beat eighth notes so each pair feels like long-short. Straight eighths are even. Swing amount is a percentage: 50% is straight, around 60-66% feels like a shuffle. Try small amounts; too much sounds sloppy.',
-    'Humanize by shifting a few notes a few milliseconds and varying velocities slightly. Keep the kick and snare steady; loosen the hi-hat and shakers.',
-    'Gospel groove often leans on syncopation: playing on the off-beat before a strong beat. This is the "push" you practised in comping rhythms.'
-  ],
-  listen: [{ label: 'Straight eighths', spec: { kind: 'rhythm', pattern: e8, bpm: 90, note: 60 } }, { label: 'A syncopated push', spec: { kind: 'rhythm', pattern: [1.5, 0.5, 1, 1, 1.5, 0.5, 1, 1], bpm: 90, note: 60 } }],
-  play: tp(80, [1.5, 0.5, 1, 1], 'Tap the push: dotted quarter, eighth, quarter, quarter.'),
-  practice: [tp(90, [0.5, 1, 0.5, 1, 1, 0.5, 1, 0.5], 'Tap an off-beat pattern at 90 BPM.')],
-  apply: { text: 'Take your programmed pattern and move every second hi-hat slightly late, and lower its velocity. Then compare to the rigid version. Which one would you rather play along to?' },
-  challenge: tp(100, [1.5, 0.5, 1, 1, 0.5, 1, 0.5, 1.5, 1], 'Challenge: a longer syncopated pattern at 100 BPM, no hints.', { tol: 0.15 }),
-  quiz: [
-    q('Which three things create groove?', ['Velocity, timing and note length', 'Key, pitch and volume only', 'Reverb, delay and EQ', 'Tempo, key and lyrics'], 0, 'Small variations make it human.'),
-    q('What does swing do?', ['Delays the off-beat eighths', 'Raises the pitch', 'Doubles the tempo', 'Removes the kick'], 0, 'Long-short pairs.'),
-    q('What is syncopation?', ['Emphasis on off-beats', 'Playing on every beat', 'Silence', 'A key change'], 0, 'Playing between the beats.'),
-    q('What should you keep steady when humanizing?', ['Kick and snare', 'Everything is random', 'Nothing', 'Only the hi-hat'], 0, 'Anchor the groove.')
-  ]
-});
-
-PL.push({
-  id: 'p-bass', cat: 'Rhythm section', title: 'Programming bass', minutes: 13, req: ['p-groove', 'bass-movement'],
-  why: 'The bass links the drums and the harmony. A simple bass part makes the whole song feel grounded.',
-  objective: 'Play three bass patterns: root and fifth, octaves, and a simple walk.',
-  theory: [
-    'The bass plays the root of each chord on the strong beats and locks to the kick drum. Keep it low (about C1 to C3) and simple. Play fewer notes than you think.',
-    'Root and fifth: C then G, C then G. Octaves: C low then C an octave higher. A walk: C E F G, steps leading into the next chord, like the walk-ups you learned.',
-    'Keep the bass tight in length: let each note stop where the next one starts, or use short notes for a bouncy feel. Long notes suit slow worship.',
-    'Cut very low frequencies on instruments other than the bass (we will do this in the EQ lesson), so the bass and kick have room.'
-  ],
-  visual: { range: [36, 60], steps: [{ caption: 'Root and fifth in C: C and G.', hi: ['C2', 'G2'] }, { caption: 'A walk up: C E F G.', hi: ['C2', 'E2', 'F2', 'G2'] }] },
-  listen: [{ label: 'Root and fifth', spec: { kind: 'notes', notes: ['C2', 'G2', 'C2', 'G2'], d: 0.5 } }, { label: 'A walk', spec: { kind: 'notes', notes: ['C2', 'E2', 'F2', 'G2'], d: 0.5 } }],
-  play: bs(['C2', 'G2', 'C2', 'G2'], 'Play root and fifth: C G C G.'),
-  practice: [bs(['C2', 'C3', 'C2', 'C3'], 'Octaves: C low, C high, C low, C high.'), bs(['C2', 'E2', 'F2', 'G2'], 'A walk: C E F G.')],
-  apply: { text: 'Add a bass track to your chord part: play the root of each chord on beat 1. Then add a fifth on beat 3. Compare. Keep the version that supports without crowding.' },
-  challenge: bs(['C2', 'G2', 'A2', 'E2', 'F2', 'C2', 'G2', 'G2'], 'Challenge: the roots of C, G, Am, F with walks: C G A E F C G G, no hints.', { hints: false }),
-  quiz: [
-    q('What does the bass usually play?', ['The root on strong beats', 'The melody', 'High chords', 'Only fills'], 0, 'It anchors the harmony.'),
-    q('What does the bass lock with?', ['The kick drum', 'The hi-hat only', 'The vocal reverb', 'Nothing'], 0, 'They form the foundation.'),
-    q('Which range suits bass?', ['Low: about C1 to C3', 'High: above C5', 'The same as the melody', 'Any'], 0, 'Low and clear.'),
-    q('Which is a good rule?', ['Play fewer notes than you think', 'Play as many notes as possible', 'Always play fast', 'Never play roots'], 0, 'Simple and strong.')
-  ]
-});
-
-PL.push({
-  id: 'p-pads-strings', cat: 'Colour', title: 'Pads, strings and synths', minutes: 13, req: ['p-bass', 'w-pads'],
-  why: 'Pads and strings fill the space between the instruments and add emotion. Used well they lift a chorus; used badly they muddy the mix.',
-  objective: 'Write a pad or string part with spread voicings that sits above the bass without clashing.',
-  theory: [
-    'A pad is a sustained, slow-moving sound. Strings add warmth and lift. Synths add colour. All three work best as long notes that change only when the chord changes.',
-    'Place them above the bass and piano. Use open voicings in the middle and upper range, with the root and fifth in the middle (C4-G4) and thirds above. Avoid doubling the bass note.',
-    'Start with just one pad note per chord tone, long and soft. Add strings for the chorus to lift it. Remove them in the verse for contrast.',
-    'Mix tip: use a low-cut (high-pass filter) on pads and strings so they leave the low end to the bass.'
-  ],
-  listen: [{ label: 'A string-style part: C, G, Am, F', spec: kv([vc('a', ['C4', 'E4', 'G4', 'C5']), vc('b', ['B3', 'D4', 'G4', 'B4']), vc('c', ['C4', 'E4', 'A4', 'C5']), vc('d', ['C4', 'F4', 'A4', 'C5'])], 2.4) }],
-  play: vEx([wPad('C', ['C4', 'E4', 'G4', 'C5'], { low: false }), wPad('G', ['B3', 'D4', 'G4', 'B4'], { low: false })], 'Play a string-style part: C, then G, held and soft.', { range: [48, 84] }),
-  practice: [vEx([wPad('Am', ['C4', 'E4', 'A4', 'C5'], { low: false }), wPad('F', ['C4', 'F4', 'A4', 'C5'], { low: false })], 'Am, then F, in the same area of the keyboard.', { range: [48, 84] })],
-  apply: { text: 'Add a string or pad track above your bass and piano, with long notes that change with each chord. Mute it in the verse and bring it in for the chorus.' },
-  challenge: vEx([wPad('C', ['C4', 'E4', 'G4', 'C5'], { low: false }), wPad('G', ['B3', 'D4', 'G4', 'B4'], { low: false }), wPad('Am', ['C4', 'E4', 'A4', 'C5'], { low: false }), wPad('F', ['C4', 'F4', 'A4', 'C5'], { low: false })], 'Challenge: C, G, Am, F as a string part, no hints.', { hints: false, range: [48, 84] }),
-  quiz: [
-    q('A pad is…', ['A sustained, slow-moving sound', 'A short drum hit', 'A vocal harmony', 'A type of reverb'], 0, 'It fills the space.'),
-    q('Where should pads and strings sit?', ['Above the bass and piano', 'Below the bass', 'In the same notes as the kick', 'Anywhere'], 0, 'Leave the low end alone.'),
-    q('How can strings help contrast?', ['Enter for the chorus, leave in the verse', 'Play throughout', 'Never play', 'Play only in the intro'], 0, 'Add and remove to shape.'),
-    q('What does a high-pass filter do on a pad?', ['Cuts low frequencies', 'Adds bass', 'Raises pitch', 'Adds reverb'], 0, 'It clears room for the bass.')
-  ]
-});
-
-PL.push({
-  id: 'p-arrangement', cat: 'Building the song', title: 'Arranging in the DAW', minutes: 13, req: ['p-pads-strings', 's-arrangement'],
-  why: 'Your dynamic map becomes real here: tracks entering and leaving so each section has its own energy.',
-  objective: 'Plan which tracks play in each section and play the section chords in order.',
-  theory: [
-    'Take your dynamic map and turn it into a track plan. List sections along the top and instruments down the side. Mark which tracks play in each section.',
-    'A typical plan: Intro, piano only. Verse, piano and bass. Pre-chorus, add drums with a simple pattern. Chorus, add strings and fuller drums. Bridge, drop to piano and pad, then build. Final chorus, everything, plus a key lift.',
-    'Use transitions: a drum fill, a reverse cymbal or a short silence before a chorus makes the entrance obvious. Remove an instrument just before the section starts to make the entrance feel bigger.',
-    'Keep the arrangement simple. When in doubt, take something out.'
-  ],
-  listen: [{ label: 'Verse then chorus chords', spec: kchords([cT('A', 'minor', { bass: true }), cT('F', 'major', { bass: true }), cT('C', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('C', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('A', 'minor', { bass: true }), cT('F', 'major', { bass: true })], { d: 1.2 }) }],
-  play: cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major')], 'The verse: Am, F, C, G.'),
-  practice: [cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'The chorus: C, G, Am, F.')],
-  apply: { text: 'Draw the plan as a grid: sections across, instruments down. Fill the grid. Build it in your DAW by muting and unmuting tracks. Listen to each section on its own, then all together.' },
-  challenge: cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'Challenge: verse into chorus without a pause, no hints.', { hints: false }),
-  quiz: [
-    q('What is a track plan?', ['A grid showing which tracks play in each section', 'A list of lyrics', 'A tuning chart', 'A tempo map'], 0, 'It turns the map into practical choices.'),
-    q('What makes a chorus entrance feel bigger?', ['Removing something just before it', 'Adding nothing', 'Playing quieter', 'A key change in the verse'], 0, 'Contrast creates impact.'),
-    q('What is a good rule for arranging?', ['When in doubt, take something out', 'More is always better', 'Never remove', 'Always add drums'], 0, 'Keep it simple.'),
-    q('What can mark a section change?', ['A drum fill or reverse cymbal', 'A new key signature only', 'Silence in the lyrics only', 'Nothing'], 0, 'Transitions guide the listener.')
-  ]
-});
-
-PL.push({
-  id: 'p-vocal', cat: 'Recording', title: 'Recording vocals', minutes: 13, req: ['p-record-piano'],
-  why: 'The voice is the heart of a gospel song. A clean, confident vocal recording is worth more than any effect.',
-  objective: 'Set up a vocal recording, warm up, and sing a short pattern in tune.',
-  theory: [
-    'Microphone: a condenser mic captures detail in a quiet room; a dynamic mic is forgiving in a noisy space. Stay about a hand-span (15-20 cm) from the mic. A pop filter reduces harsh "p" and "b" sounds.',
-    'Room: record where it is quiet and not echoey. A closet full of clothes or a room with a soft sofa and curtains is surprisingly good. Turn off fans and phones.',
-    'Level: sing the loudest part of the song and set the input so peaks reach about −12 to −6 dB. Wear headphones so the backing track does not leak into the mic.',
-    'Warm up before recording: hum, sing a gentle scale and drink water. Record several takes of each section, then choose the best phrases to comp together.'
-  ],
-  listen: [{ label: 'A warm-up pattern', spec: { kind: 'notes', notes: ['C4', 'D4', 'E4', 'F4', 'G4', 'F4', 'E4', 'D4', 'C4'], d: 0.45 } }],
-  play: sEx(['C4', 'D4', 'E4', 'F4', 'G4', 'F4', 'E4', 'D4', 'C4'], 'Play the warm-up on the keyboard, then sing it: C D E F G F E D C.'),
-  practice: [sEx(['C4', 'E4', 'G4', 'E4', 'C4', 'E4', 'G4', 'C5'], 'An arpeggio warm-up: C E G E C E G C.', { range: [60, 84] })],
-  apply: { text: 'Record yourself singing a verse with just piano. Listen back. Is it in tune? Is the volume steady? Is there background noise? Fix one thing and record again.' },
-  challenge: sEx(['C4', 'D4', 'E4', 'G4', 'E4', 'D4', 'C4', 'E4', 'G4', 'C5', 'G4', 'E4', 'C4'], 'Challenge: a longer warm-up, no hints.', { hints: false, range: [60, 84], maxMiss: 3 }),
-  quiz: [
-    q('How far should you stand from the mic?', ['About a hand-span (15-20 cm)', 'Touching it', 'Across the room', 'It does not matter'], 0, 'Close enough for detail, far enough to avoid pops.'),
-    q('What does a pop filter do?', ['Reduces harsh p and b sounds', 'Adds reverb', 'Tunes the voice', 'Boosts bass'], 0, 'It softens plosives.'),
-    q('Why wear headphones while recording?', ['So the backing track does not leak into the mic', 'To look professional', 'To make it louder', 'No reason'], 0, 'Avoid bleed.'),
-    q('Before recording you should…', ['Warm up and drink water', 'Shout', 'Skip warm-up', 'Record without a plan'], 0, 'Care for your voice.')
-  ]
-});
-
-PL.push({
-  id: 'p-eq', cat: 'Mixing', title: 'EQ: making space for every sound', minutes: 14, req: ['p-bass', 'p-vocal'],
-  why: 'Most mixes sound muddy because instruments fight over the same frequencies. EQ gives each sound its own space.',
-  objective: 'Explain the frequency ranges of instruments and use cuts to clean a mix; play the frequency ladder.',
-  theory: [
-    'EQ (equaliser) boosts or cuts parts of the frequency range. Low is about 20-250 Hz (kick, bass, the lowest piano notes), low-mids are 250-500 Hz (where "mud" gathers), mids are 500 Hz-2 kHz (body of voices and instruments), high-mids 2-5 kHz (presence and clarity), and highs above 5 kHz (sparkle, "air").',
-    'On the piano, C2 is about 65 Hz, C3 is 131 Hz, middle C is 262 Hz, A4 is 440 Hz and C6 is about 1047 Hz. Each octave doubles the frequency.',
-    'Cut before you boost. Use a high-pass filter on everything except the kick and bass to remove unneeded low rumble. If the mix sounds muddy, try a gentle cut around 250-400 Hz on a few instruments.',
-    'EQ in context: judge a sound within the full mix, not alone. Small moves of 1-3 dB are usually enough.'
-  ],
-  visual: { range: [36, 84], steps: [{ caption: 'The frequency ladder: C2 (65 Hz), C3, C4, C5, C6 (1047 Hz). Each is double the one before.', hi: ['C2', 'C3', 'C4', 'C5', 'C6'] }] },
-  listen: [{ label: 'The frequency ladder', spec: { kind: 'notes', notes: ['C2', 'C3', 'C4', 'C5', 'C6'], d: 0.7 } }],
-  play: sEx(['C2', 'C3', 'C4', 'C5', 'C6'], 'Play the frequency ladder: C2 C3 C4 C5 C6.', { range: [36, 84] }),
-  practice: [sEx(['C6', 'C5', 'C4', 'C3', 'C2'], 'Now down: C6 C5 C4 C3 C2.', { range: [36, 84] })],
-  apply: { text: 'Put an EQ on your piano track. Use the high-pass filter to cut below about 80 Hz. Listen to the bass: is it clearer? Try a small cut around 300 Hz and see if the mix opens up.' },
-  challenge: sEx(['C2', 'G2', 'C3', 'G3', 'C4', 'G4', 'C5', 'G5', 'C6'], 'Challenge: climb the octaves by fifths: C2 G2 C3 G3 C4 G4 C5 G5 C6, no hints.', { hints: false, range: [36, 84] }),
-  quiz: [
-    q('Where does "mud" usually gather?', ['Around 250-500 Hz', 'Above 10 kHz', 'Below 20 Hz', 'At exactly 1 kHz'], 0, 'Low-mids.'),
-    q('Does going up an octave double or halve the frequency?', ['Doubles it', 'Halves it', 'Does not change it', 'Triples it'], 0, 'A4 440 Hz, A5 880 Hz.'),
-    q('A good rule for EQ is…', ['Cut before you boost', 'Always boost the highs', 'Never use EQ', 'Boost everything'], 0, 'Removing clutter is cleaner than adding.'),
-    q('What is a high-pass filter for?', ['Removing unneeded low rumble', 'Adding bass', 'Adding reverb', 'Slowing the tempo'], 0, 'Clear space for the bass and kick.')
-  ]
-});
-
-PL.push({
-  id: 'p-dynamics-fx', cat: 'Mixing', title: 'Compression, reverb and delay', minutes: 15, req: ['p-eq', 'p-groove'],
-  why: 'These three tools control dynamics and space. Used lightly, they make a mix sound polished and alive.',
-  objective: 'Explain compressor settings, reverb and delay, and set a delay time to match the tempo.',
-  theory: [
-    'A compressor reduces the difference between loud and quiet parts. Threshold: the level where it starts working. Ratio: how much it reduces (2:1 gentle, 4:1 firmer). Attack: how quickly it reacts. Release: how quickly it lets go. Make-up gain: raises the level after compression.',
-    'Use light compression on vocals, bass and piano to keep them steady: aim for 2-4 dB of gain reduction. Too much squashes the life out of the performance.',
-    'Reverb simulates a space. Short reverb (hall, room) adds depth; long reverb adds atmosphere. Pre-delay (10-40 ms) keeps the vocal clear. Do not put too much on everything: use a shared reverb on a send, and cut the lows in the reverb.',
-    'Delay repeats a sound. Set the delay time to the tempo so the repeats fall on the beat. At 90 BPM, a quarter note is 60000 ÷ 90 = about 667 ms and an eighth note is about 333 ms. Set it to taste, then keep the feedback low (2-3 repeats).'
-  ],
-  listen: [{ label: 'Quarter-note pulse at 90 BPM (667 ms)', spec: { kind: 'metro', bpm: 90, bars: 2 } }, { label: 'Eighth-note pulse at 90 BPM (333 ms)', spec: { kind: 'rhythm', pattern: e8, bpm: 90, note: 72 } }],
-  play: tp(90, [1, 1, 1, 1, 1, 1, 1, 1], 'Tap the quarter-note delay pulse at 90 BPM: one tap every 667 ms.'),
-  practice: [tp(90, e8, 'Tap the eighth-note delay pulse at 90 BPM: one tap every 333 ms.')],
-  apply: { text: 'Add a compressor to a vocal or piano and watch the gain reduction meter. Aim for 2-4 dB. Then add a reverb send and a delay set to a quarter note at your song\'s tempo. Turn each off and on to hear what it adds.' },
-  challenge: tp(100, [1, 0.5, 0.5, 1, 1, 0.5, 0.5, 1], 'Challenge: tap a rhythm at 100 BPM, as an echoing delay would repeat it, no hints.', { tol: 0.15 }),
-  quiz: [
-    q('What does a compressor do?', ['Reduces the difference between loud and quiet', 'Adds reverb', 'Raises pitch', 'Records audio'], 0, 'It makes levels steadier.'),
-    q('What is a quarter-note delay time at 90 BPM?', ['About 667 ms', 'About 333 ms', 'About 1000 ms', 'About 90 ms'], 0, '60000 ÷ 90.'),
-    q('What does pre-delay do on a vocal reverb?', ['Keeps the dry vocal clear before the reverb starts', 'Mutes the vocal', 'Raises the pitch', 'Adds bass'], 0, 'A short gap helps clarity.'),
-    q('A sensible amount of compression is…', ['About 2-4 dB of gain reduction', 'Always 20 dB', 'None ever', 'As much as possible'], 0, 'Too much kills the feeling.')
-  ]
-});
-
-PL.push({
-  id: 'p-mix', cat: 'Mixing', title: 'Mixing fundamentals', minutes: 14, req: ['p-dynamics-fx', 'p-arrangement'],
-  why: 'Mixing is where a collection of tracks becomes one song. The order and the discipline matter more than the tools.',
-  objective: 'Follow a simple mixing order and play your chord part evenly, as you would want it in the mix.',
-  theory: [
-    'Start with a rough balance: set all faders by ear, with the vocal and the kick and bass loudest. Do this before adding effects.',
-    'Then work in order: balance, pan, EQ, compression, effects, automation. Place the kick, bass and lead vocal in the centre. Pan guitars, pads and backing vocals left and right to create width.',
-    'Leave headroom: keep the master bus peaking around −6 dB. Do not try to make it loud: that is the job of mastering.',
-    'Automation changes a setting over time: turning up the vocal in a quiet verse, or raising the pad for the final chorus. Take breaks. Fresh ears hear problems immediately. Compare with a commercial song in the same style.'
-  ],
-  listen: [{ label: 'A steady chord part', spec: kchords([cT('C', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('A', 'minor', { bass: true }), cT('F', 'major', { bass: true })], { d: 1.6 }) }],
-  play: cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'Play an even, clean chord part: C, G, Am, F.'),
-  practice: [cExs([bassCh('G', 'major'), bassCh('D', 'major'), bassCh('E', 'minor'), bassCh('C', 'major')], 'The same part in G: G, D, Em, C.')],
-  apply: { text: 'Take a song with at least four tracks. Reset all the faders to the same level, then set a rough balance by ear. Pan two tracks. Save as version 1. Come back tomorrow and listen again with fresh ears.' },
-  challenge: cExs([bassCh('F', 'major'), bassCh('C', 'major'), bassCh('D', 'minor'), bassCh('Bb', 'major'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('Bb', 'major'), bassCh('F', 'major')], 'Challenge: a clean, even part in F, no hints.', { hints: false }),
-  quiz: [
-    q('What should be in the centre of the mix?', ['Kick, bass and lead vocal', 'Everything', 'Only the pads', 'The backing vocals only'], 0, 'The foundation stays centred.'),
-    q('What is a good first step in mixing?', ['A rough balance of faders', 'Add reverb everywhere', 'Compress everything', 'Export'], 0, 'Balance before effects.'),
-    q('How much headroom should you leave on the master bus?', ['Peaks around −6 dB', 'Peaks at 0 dB', 'Peaks above 0 dB', 'No peaks'], 0, 'Mastering needs room.'),
-    q('What is automation?', ['Changing a setting over time', 'A kind of plugin only for drums', 'Recording audio automatically', 'Exporting a file'], 0, 'Volume rides, filter sweeps and more.')
-  ]
-});
-
-PL.push({
-  id: 'p-master-export', cat: 'Finishing', title: 'Mastering basics and exporting', minutes: 13, req: ['p-mix'],
-  why: 'Mastering and exporting prepare your song to be heard by others, on every speaker and phone.',
-  objective: 'Explain what mastering does, set a safe loudness and choose the right export format.',
-  theory: [
-    'Mastering is the final polish of the finished mix: gentle EQ, light compression, a limiter to set the final loudness, and a check that the song works on headphones, phone speakers and a car. Mastering can be done by an engineer, by a service or yourself with care.',
-    'Loudness: streaming services normalise songs, commonly around −14 LUFS (check each service). A louder master is not better: it will simply be turned down, and heavy limiting loses dynamics. Keep the true peak below −1 dB.',
-    'Export formats: WAV (or AIFF) is full quality and best for archiving and sending to a mastering engineer (44.1 or 48 kHz, 24-bit). MP3 or AAC is smaller and used for sharing. Keep your WAV master.',
-    'Before sharing, listen on several speakers, at low volume and in a different room. Name your files clearly with the song title and version, for example "Song-v3-master.wav".'
-  ],
-  listen: [{ label: 'The finishing chords, held', spec: kchords([cT('F', 'add9', { bass: true }), cT('C', 'add9', { bass: true })], { d: 2.4 }) }],
-  play: cExs([bassCh('F', 'add9'), bassCh('C', 'add9')], 'Play the Amen that ends your song: Fadd9 to Cadd9.'),
-  practice: [cExs([bassCh('C', 'sus4'), bassCh('C', 'add9')], 'And a sus tag: Csus4 to Cadd9.')],
-  apply: { text: 'Export your mix as a WAV, then as an MP3. Listen to both on your phone and on headphones. Check that the quietest part is audible and the loudest part does not distort.' },
-  challenge: cExs([bassCh('G', 'major'), bassCh('C', 'add9'), bassCh('G', 'sus4'), bassCh('G', 'add9')], 'Challenge: an ending in G: G, Cadd9, Gsus4, Gadd9, no hints.', { hints: false }),
-  quiz: [
-    q('What does mastering do?', ['Final polish and loudness of the finished mix', 'Records the vocals', 'Writes the lyrics', 'Programs the drums'], 0, 'It prepares the song for release.'),
-    q('A commonly cited streaming loudness target is…', ['About −14 LUFS', '0 LUFS', '−60 LUFS', '+6 LUFS'], 0, 'Check each service; they normalise.'),
-    q('Which format is best to archive your master?', ['WAV', 'A low-quality MP3', 'A screenshot', 'A text file'], 0, 'Keep a full-quality copy.'),
-    q('Why listen on several speakers?', ['To make sure it works everywhere', 'To waste time', 'To make it louder', 'No reason'], 0, 'Phones, headphones, cars.')
-  ]
-});
-
-PL.push({
-  id: 'p-capstone', cat: 'Project', title: 'Production project: finish an original gospel song', minutes: 30, req: ['p-master-export', 'p-vocal', 's-capstone'],
-  why: 'This is the final step of the journey: take your own song from idea to a finished recording.',
-  objective: 'Produce an original gospel song from the songwriting project, from arrangement to export.',
-  theory: [
-    'Follow the pipeline. 1: Song and tempo (your songwriting project). 2: Piano or keys (record a clean take). 3: Drums and bass. 4: Pads and strings. 5: Lead vocal and backing vocals. 6: Edit and comp. 7: Mix (balance, pan, EQ, compression, effects). 8: Master and export.',
-    'Work in short sessions and save versions often (v1, v2, v3). Finish a rough version of the whole song before polishing any part. A complete rough song teaches you more than one perfect verse.',
-    'Ask for feedback: play the draft for a worship leader or a trusted friend. Listen for what they remember and where they lose interest. Improve one thing at a time.',
-    'You have the skills: you can play, understand, hear, accompany, write and produce. The next step is to make music for people who need it.'
-  ],
-  listen: [{ label: 'The model song, verse and chorus', spec: kchords([cT('A', 'minor', { bass: true }), cT('F', 'major', { bass: true }), cT('C', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('C', 'major', { bass: true }), cT('G', 'major', { bass: true }), cT('A', 'minor', { bass: true }), cT('F', 'major', { bass: true })], { d: 1.2 }) }],
-  play: cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major')], 'Part 1: the verse: Am, F, C, G.'),
-  practice: [cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major')], 'Part 2: the chorus: C, G, Am, F.'), cExs([bassCh('C', 'major'), bassCh('G', 'major'), bassCh('F', 'major'), bassCh('C', 'major')], 'Part 3: the outro: C, G, F, C.')],
-  apply: { text: 'Make a folder for your project. Save a rough version of your whole song by the end of the week, even if it sounds basic. Share it with one person and ask what they remember.' },
-  challenge: cExs([bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('A', 'minor'), bassCh('F', 'major'), bassCh('C', 'major'), bassCh('G', 'major'), bassCh('F', 'major'), bassCh('C', 'major')], 'Challenge: verse, chorus and outro straight through, no hints.', { hints: false }),
-  quiz: [
-    q('What is a good first goal for a production?', ['A complete rough version', 'One perfect verse', 'A mastered intro', 'A final export'], 0, 'Finish before polishing.'),
-    q('Why save versions (v1, v2, v3)?', ['You can go back if something goes wrong', 'To fill the disk', 'They sound better', 'No reason'], 0, 'Safety and progress.'),
-    q('What is the first step in the pipeline?', ['The song and tempo', 'Mastering', 'Exporting', 'Adding reverb'], 0, 'Start from the song.'),
-    q('Why play a draft for a friend?', ['To learn what they remember', 'To show off', 'To avoid improving', 'No reason'], 0, 'Real feedback beats guessing.'),
-    q('Which comes last in the pipeline?', ['Master and export', 'Record piano', 'Write lyrics', 'Choose the tempo'], 0, 'Finish, then share.')
-  ]
-});
-
-PR.modules = [
-  { id: 'p-found', level: 'P', title: 'Foundations', blurb: 'The DAW, MIDI and virtual instruments.', lessons: ['p-daw', 'p-midi', 'p-instruments'] },
-  { id: 'p-rec', level: 'P', title: 'Recording', blurb: 'Recording piano and vocals.', lessons: ['p-record-piano', 'p-vocal'] },
-  { id: 'p-rhythm', level: 'P', title: 'Rhythm section', blurb: 'Drums, groove and bass.', lessons: ['p-drums', 'p-groove', 'p-bass'] },
-  { id: 'p-build', level: 'P', title: 'Building the song', blurb: 'Pads, strings and arranging in the DAW.', lessons: ['p-pads-strings', 'p-arrangement'] },
-  { id: 'p-mixing', level: 'P', title: 'Mixing', blurb: 'EQ, compression, reverb, delay and the mixing order.', lessons: ['p-eq', 'p-dynamics-fx', 'p-mix'] },
-  { id: 'p-finish', level: 'P', title: 'Finishing', blurb: 'Mastering, exporting and your production project.', lessons: ['p-master-export', 'p-capstone'] }
-];
-LESSONS.push.apply(LESSONS, PR.lessons);
-MODULES.push(...PR.modules);
-LEVELS.push({ id: 'P', name: 'Music production', title: 'Music production', goal: 'Turn a song into a finished recording: DAW, MIDI, drums, bass, vocals, mixing, mastering and exporting.' });
-
-
 /* what is coming: titles only. Nothing here is playable yet. */
 const ROADMAP = [
   { track: 'Playable songs', items: ['Full songs with chord charts', 'Notation view', 'Play along with a backing track'] },
@@ -4288,7 +3591,7 @@ ML.push({
 });
 
 ML.push({
-  id: 'm-arranging', cat: 'Musical direction', title: 'Arranging for band and choir', minutes: 18, req: ['m-direction', 's-harmony'],
+  id: 'm-arranging', cat: 'Musical direction', title: 'Arranging for band and choir', minutes: 18, req: ['m-direction'],
   why: 'A great arrangement gives every instrument and every voice its own space. That is what makes a team sound bigger than its size.',
   objective: 'Write choir parts in three-part harmony over a progression and play them in time as voicings.',
   theory: [
@@ -4436,63 +3739,7 @@ ML.push({
 });
 
 ML.push({
-  id: 'm-click', cat: 'Producing your music', title: 'Recording to a click like a session player', minutes: 15, req: ['p-capstone', 'm-signature'],
-  why: 'When you record your own songs, every part is built on your keyboard track. If it sits perfectly on the click, the whole production stands on rock.',
-  objective: 'Play a guide track for a chorus perfectly in time with the click, with a tight timing window.',
-  theory: [
-    'Producers record the keys or the guide track first, to a click (metronome) at the song\'s tempo. Drums, bass and vocals are then built on it. A wandering guide track makes every later part harder.',
-    'Before recording, calibrate the timing on your system (Practice > Timing calibration) and in your DAW. A few milliseconds of delay can make a perfect performance look late.',
-    'Play with the click, not just near it. Listen for the click disappearing under your chord: that means you are exactly on it.',
-    'This test uses a tighter window than earlier ones. Pass it and your guide tracks are studio-ready.'
-  ],
-  visual: { range: [48, 72], steps: [
-    { caption: 'The guide track: simple, clear chords exactly on the click.', chord: { root: 'C', quality: 'major', oct: 4 } }
-  ] },
-  listen: [{ label: 'Click at 72', spec: { kind: 'metro', bars: 2, bpb: 4 } }],
-  play: tapEx(72, Array(16).fill(1), 'Tap on every click for four bars; the window is tight.', { tol: 0.06 }),
-  practice: [
-    pEx('mclick-slow', 'Guide track at a slow tempo', [cT('C', 'major'), cT('G', 'major'), cT('A', 'minor'), cT('F', 'major')], 'One chord per bar, exactly on beat 1.', { ladder: [66, 72], hints: true, pass: 0.9 })
-  ],
-  apply: { text: 'Record the guide track for your own song in your DAW with a click. Zoom in on the waveform: are your chords on the grid lines? Re-record until they are.' },
-  challenge: pEx('mclick', 'Studio guide track in two keys', [cT('C', 'major'), cT('G', 'major'), cT('A', 'minor'), cT('F', 'major'), cT('C', 'major'), cT('G', 'major'), cT('F', 'major'), cT('C', 'major')], 'Mastery test: the guide track in C and A♭, every chord must land (95%), two beats per chord, no hints. 72, 84, 96 BPM.', { keys: ['C', 'Ab'], beats: 2, ladder: [72, 84, 96], hints: false, pass: 0.95 }),
-  quiz: [
-    q('Which part is usually recorded first in a production?', ['A guide track to a click', 'The final vocal', 'The mastering', 'The artwork'], 0, 'Everything else is built on it.'),
-    q('Why calibrate the timing before recording?', ['System delay can make on-time playing look late', 'It changes the key', 'It makes it louder', 'It is not needed'], 0, 'Measure and correct latency.'),
-    q('How do you know you are exactly on the click?', ['The click seems to disappear under your chord', 'You hear it clearly before your chord', 'You cannot know', 'The screen turns red'], 0, 'On the click, it hides.'),
-    q('What happens if the guide track drifts?', ['Every later part becomes harder to fit', 'Nothing', 'The song gets better', 'The key changes'], 0, 'Timing problems multiply.')
-  ]
-});
-
-ML.push({
-  id: 'm-release', cat: 'Producing your music', title: 'Releasing your music', minutes: 18, req: ['m-click', 's-capstone'],
-  why: 'A song becomes a ministry to many when it is released well and your rights are protected, so you can keep creating.',
-  objective: 'Know the steps from a finished master to a released song, and play your release-ready chorus in time.',
-  theory: [
-    'Protect the song. In most countries a song is protected by copyright from the moment it is written down or recorded. Keep dated lyric drafts, charts and voice memos as proof, and agree in writing with any co-writers who owns what share (a split sheet) before release.',
-    'Register it. Join your country\'s music copyright or collecting society if there is one; it registers your songs and collects royalties when they are performed in public, broadcast or streamed. Each recording also needs an ISRC code to identify it; most digital distributors can assign one.',
-    'Release it. A digital distributor delivers your song to streaming services and download stores. Compare their fees and the share of royalties they keep. Prepare the final master, square cover artwork, the exact title, the credits and the lyrics.',
-    'Respect other people\'s rights too. Recording someone else\'s song needs a licence. Hymns old enough to be in the public domain are free to arrange, but modern arrangements and translations of them may still be protected. Rules differ between countries, so check with your collecting society.'
-  ],
-  visual: { range: [48, 72], steps: [
-    { caption: 'Your chorus, release-ready: 1 – 5 – 6m – 4.', chord: { root: 'C', quality: 'major', oct: 4 } }
-  ] },
-  listen: [{ label: 'A release-ready chorus progression', spec: kchords([cT('C', 'major'), cT('G', 'major'), cT('A', 'minor'), cT('F', 'major')], { d: 1.6 }) }],
-  play: cExs([cT('C', 'major'), cT('G', 'major'), cT('A', 'minor'), cT('F', 'major')], 'Your chorus progression: 1 – 5 – 6m – 4 in C.'),
-  practice: [
-    cExs([cT('Bb', 'major'), cT('F', 'major'), cT('G', 'minor'), cT('Eb', 'major')], 'The same chorus in B♭, a common key for congregational songs.')
-  ],
-  apply: { text: 'Make a release checklist for your song: split sheet signed, song registered, ISRC, final master, artwork, credits and lyrics, distributor chosen, release date set. Tick each one.' },
-  challenge: pEx('mrelease', 'Chorus in your release key', [cT('C', 'major'), cT('G', 'major'), cT('A', 'minor'), cT('F', 'major'), cT('C', 'major'), cT('G', 'major'), cT('F', 'major'), cT('C', 'major')], 'Mastery test: the chorus in B♭ and E♭ (the keys congregations sing best), two beats per chord, no hints. 72, 84, 96 BPM.', { keys: ['Bb', 'Eb'], beats: 2, ladder: [72, 84, 96], hints: false }),
-  quiz: [
-    q('When is a song usually protected by copyright?', ['From the moment it is written down or recorded', 'Only after a release', 'Only after it becomes popular', 'Never'], 0, 'Keep dated proof of your work.'),
-    q('What does a split sheet record?', ['Each co-writer\'s share of the song', 'The tempo', 'The chords', 'The mixing settings'], 0, 'Agree it before release.'),
-    q('What is an ISRC?', ['A code that identifies a recording', 'A type of microphone', 'A chord symbol', 'A streaming service'], 0, 'Distributors can assign one.'),
-    q('Recording someone else\'s modern song requires…', ['A licence', 'Nothing at all', 'Only a credit', 'Changing one word'], 0, 'Respect other writers\' rights.')
-  ]
-});
-
-ML.push({
-  id: 'm-recital', cat: 'Recital', title: 'Mastery recital: lead a worship set', minutes: 30, req: ['m-arranging', 'm-medley', 'm-reharm-live', 'm-release'],
+  id: 'm-recital', cat: 'Recital', title: 'Mastery recital: lead a worship set', minutes: 30, req: ['m-arranging', 'm-medley', 'm-reharm-live'],
   why: 'This is the calling made audible: leading a full set that flows from praise to worship, in several keys, with your own voice as a musician.',
   objective: 'Pass the recital performance test across three keys at real tempo, then record a 15 to 20 minute set and have it signed off by a teacher or music director.',
   theory: [
@@ -4522,12 +3769,12 @@ ML.push({
 MS.modules = [
   { id: 'm-md', level: 'M', title: 'Musical direction', blurb: 'Calling the band, arranging for band and choir, and medleys across keys.', lessons: ['m-direction', 'm-arranging', 'm-medley'] },
   { id: 'm-min', level: 'M', title: 'Spontaneous ministry', blurb: 'Deep worship vamps and reharmonizing live.', lessons: ['m-spontaneous', 'm-reharm-live'] },
-  { id: 'm-voice', level: 'M', title: 'Your sound and your music', blurb: 'Your signature sound, recording to a click, and releasing your songs.', lessons: ['m-signature', 'm-click', 'm-release'] },
+  { id: 'm-voice', level: 'M', title: 'Your sound and your music', blurb: 'Your signature sound at the keyboard.', lessons: ['m-signature'] },
   { id: 'm-rec', level: 'M', title: 'Mastery recital', blurb: 'Lead a full worship set, recorded and signed off.', lessons: ['m-recital'] }
 ];
 LESSONS.push.apply(LESSONS, MS.lessons);
 MODULES.push(...MS.modules);
-LEVELS.push({ id: 'M', name: 'Level 5', title: 'Mastery', goal: 'Lead, arrange and minister like a seasoned minister of music, and produce and release your own songs.' });
+LEVELS.push({ id: 'M', name: 'Level 5', title: 'Mastery', goal: 'Lead, arrange and minister like a seasoned minister of music, and sign off a full worship set.' });
 
 /* ===================== BATCH K · Level 0 · Your keyboard: Yamaha YPT-240 =====================
    Learn the instrument itself, from its owner's manual (the YPT-240 shares it with the PSR-E243).
@@ -5225,8 +4472,305 @@ LESSONS.push.apply(LESSONS, KS.lessons);
 MODULES.push(...KS.modules);
 LEVELS.push({ id: '0', name: 'Level 0', title: 'Your keyboard: Yamaha YPT-240', goal: 'Know every function of your keyboard and use it with confidence: sounds, effects, tempo, transpose, pedal, styles, the built-in teacher, church sound and recording.' });
 
+/* ===================== LEVEL CHECKPOINTS · Levels 1, 2 and Gospel =====================
+   The later levels end with a project. These three end with a timed checkpoint: play the chords in time with the click, with no
+   hints, while the tempo climbs. Each unlocks after every module of its level. */
+const lastOfLevel = lv => MODULES.filter(m => m.level === lv).map(m => m.lessons[m.lessons.length - 1]).filter(Boolean);
+const dProg = (key, degs, sev) => EN.progressionChords(key, degs, sev).map(c => ({ root: c.root, quality: c.quality }));
+const CP = [];
+CP.push({
+  id: 'cp-l1', cat: 'Project', title: 'Level 1 checkpoint: play it in time', minutes: 12, req: lastOfLevel('1'),
+  why: 'Knowing the chords is one thing. Playing them on the beat, without looking at hints, is what shows you are ready for Level 2.',
+  objective: 'Play C, F, G and Am in a short progression, one chord per bar, in time with the click, at 50, 60 and then 70 BPM.',
+  theory: [
+    'The checkpoint plays one bar of clicks and then expects a new chord on beat 1 of every bar. Play the chord on the beat and hold it. You do not need to be fast. You need to be steady.',
+    'The progression is 1 – 5 – 6m – 4 – 1 – 4 – 5 – 1. In C that is C, G, Am, F, C, F, G, C. You have played all of these chords before.',
+    'If you miss a chord, do not stop and do not go back. Keep your hands moving with the click and play the next chord on its beat. Staying with the beat is the skill being tested.'
+  ],
+  listen: [{ label: 'The checkpoint progression in C', spec: { kind: 'prog', key: 'C', degs: [1, 5, 6, 4, 1, 4, 5, 1], sevenths: false, style: 'whole', bpc: 4, bpm: 60 } }],
+  play: chExs('C', [1, 5, 6, 4], false, ['1', '5', '6m', '4'], { prompt: 'Warm up: C, G, Am, F. Take your time.' }),
+  practice: [pEx('cp1-practice', 'Warm-up in time', dProg('C', [1, 5, 6, 4], false), 'In time, with hints on: C, G, Am, F, one chord per bar.', { ladder: [45, 55], hints: true })],
+  apply: { text: 'Record yourself playing the whole progression at your best tempo, then listen back. Is every chord on the beat? Play it for your teacher or a friend, and ask them to sign it off.' },
+  challenge: pEx('cp1-check', 'Level 1 checkpoint', dProg('C', [1, 5, 6, 4, 1, 4, 5, 1], false), 'The checkpoint: the whole progression in C, one chord per bar, with no hints.', { ladder: [50, 60, 70], hints: false }),
+  quiz: [
+    q('In the key of C, which chord is the 6m?', ['Am', 'Dm', 'Em', 'F'], 0, 'The 6th note of C is A, and the chord is minor.'),
+    q('If you miss a chord during the checkpoint, what should you do?', ['Keep going and play the next chord on its beat', 'Stop and start again', 'Play faster to catch up', 'Wait for the next click bar'], 0, 'Staying with the beat matters most.'),
+    q('How many beats does each chord get in this checkpoint?', ['4', '1', '2', '8'], 0, 'One chord per bar of 4 beats.')
+  ]
+});
+CP.push({
+  id: 'cp-l2', cat: 'Project', title: 'Level 2 checkpoint: three keys in time', minutes: 14, req: lastOfLevel('2'),
+  why: 'A foundation pianist can play the same progression in more than one key and keep the beat. This checkpoint asks for exactly that.',
+  objective: 'Play the worship progression 1 – 5 – 6m – 4 in C, G and F, one chord per bar, in time, at 60, 72 and then 84 BPM.',
+  theory: [
+    'You will play 1 – 5 – 6m – 4 in three keys one after the other: C (C, G, Am, F), then G (G, D, Em, C), then F (F, C, Dm, B♭).',
+    'Think in numbers, not letters. The shape is the same in every key. Only the starting note changes.',
+    'Use the inversion that is closest to where your hand already is. Small moves between chords sound smooth and are faster to play.'
+  ],
+  listen: [{ label: '1 – 5 – 6m – 4 in G', spec: { kind: 'prog', key: 'G', degs: [1, 5, 6, 4], sevenths: false, style: 'whole', bpc: 4, bpm: 72 } }],
+  play: chExs('G', [1, 5, 6, 4], false, ['1', '5', '6m', '4'], { prompt: 'Warm up in G: G, D, Em, C.' }),
+  practice: [pEx('cp2-practice', 'Two keys in time', dProg('C', [1, 5, 6, 4], false), 'In time with hints: C then G.', { keys: ['C', 'G'], ladder: [55, 65], hints: true })],
+  apply: { text: 'Record all three keys in one take. Listen for steady time between the keys. Ask your teacher or music director to listen and sign it off.' },
+  challenge: pEx('cp2-check', 'Level 2 checkpoint', dProg('C', [1, 5, 6, 4], false), 'The checkpoint: 1 – 5 – 6m – 4 in C, G and F with no hints.', { keys: ['C', 'G', 'F'], ladder: [60, 72, 84], hints: false }),
+  quiz: [
+    q('In the key of G, what is the 5 chord?', ['D', 'C', 'A', 'E'], 0, 'The 5th note of G is D.'),
+    q('In the key of F, what is the 4 chord?', ['B♭', 'C', 'Gm', 'Dm'], 0, 'The 4th note of F is B♭.'),
+    q('Why think in numbers instead of letters?', ['The pattern is the same in every key', 'Numbers are easier to read', 'Letters are not allowed', 'It makes the tempo faster'], 0, 'The shape of the progression never changes.')
+  ]
+});
+CP.push({
+  id: 'cp-g', cat: 'Project', title: 'Gospel introduction checkpoint: the turnaround in time', minutes: 14, req: lastOfLevel('G'),
+  why: 'The turnaround is the engine of gospel piano. Before you go on, prove that you can play it in time, in two keys.',
+  objective: 'Play the turnaround 1 – 6m – 2m – 5 with 7th chords in C and F, in time, at 60, 72 and then 84 BPM.',
+  theory: [
+    'The turnaround brings the song back to the start. In C with 7ths it is Cmaj7, Am7, Dm7, G7. In F it is Fmaj7, Dm7, Gm7, C7.',
+    'The 7th gives each chord colour. The G7 is the strongest pull, and it wants to go home to the 1.',
+    'Keep the right hand close to the middle of the keyboard, and let the left hand play the root. Hold each chord for the whole bar.'
+  ],
+  listen: [{ label: 'The turnaround in C', spec: { kind: 'prog', key: 'C', degs: [1, 6, 2, 5], sevenths: true, style: 'groove', bpc: 4, bpm: 72 } }],
+  play: chExs('C', [1, 6, 2, 5], true, ['1', '6m', '2m', '5'], { prompt: 'Warm up in C: Cmaj7, Am7, Dm7, G7.' }),
+  practice: [pEx('cpg-practice', 'Turnaround in time', dProg('C', [1, 6, 2, 5], true), 'In time with hints: the turnaround in C.', { ladder: [55, 65], hints: true })],
+  apply: { text: 'Record the turnaround in both keys. Listen for a steady beat and clear 7ths. Play it for your pastor, teacher or music director and ask them to sign it off.' },
+  challenge: pEx('cpg-check', 'Gospel introduction checkpoint', dProg('C', [1, 6, 2, 5], true), 'The checkpoint: the turnaround with 7ths in C and F, no hints.', { keys: ['C', 'F'], ladder: [60, 72, 84], hints: false }),
+  quiz: [
+    q('In C, what is the 2m chord with a 7th?', ['Dm7', 'Em7', 'Am7', 'Fmaj7'], 0, 'The 2nd note of C is D.'),
+    q('Which chord of the turnaround pulls most strongly home?', ['The 5 chord (G7 in C)', 'The 6m chord', 'The 2m chord', 'The 1 chord'], 0, 'A dominant 7th resolves to the 1.'),
+    q('What does a turnaround do?', ['Brings the song back to the start', 'Changes the key', 'Slows the tempo', 'Ends the song'], 0, 'It leads back to the 1.')
+  ]
+});
+LESSONS.push.apply(LESSONS, CP);
+MODULES.push({ id: 'cp-1', level: '1', title: 'Level 1 checkpoint', blurb: 'Play the Level 1 chords in time, with no hints.', lessons: ['cp-l1'] });
+MODULES.push({ id: 'cp-2', level: '2', title: 'Level 2 checkpoint', blurb: 'Play one progression in three keys, in time.', lessons: ['cp-l2'] });
+MODULES.push({ id: 'cp-g', level: 'G', title: 'Gospel introduction checkpoint', blurb: 'Play the turnaround with 7ths in two keys, in time.', lessons: ['cp-g'] });
+
+/* ===================== BATCH F · Level 4B · African and Cameroonian styles =====================
+   Feel first (12/8 and 6/8), then one style at a time. These lessons give the framework: the feel, the chords
+   and a starting pattern. The patterns are starting points. Every lesson ends by sending the learner to check
+   them by ear against real players and their own church band. */
+const AF = { lessons: [], modules: [] };
+const FL = AF.lessons;
+const BELL = [2 / 3, 2 / 3, 1 / 3, 2 / 3, 2 / 3, 2 / 3, 1 / 3];          // the 12-beat bell: x.x.xx.x.x.x
+const twice = a => a.concat(a);
+const seqF = (notes, prompt, o) => Object.assign({ type: 'seq', notes, hints: true, range: [60, 84], prompt }, o || {});
+
+FL.push({
+  id: 'f-feel', cat: 'African feel', title: 'The African feel: 12 and 6 pulses', minutes: 15, req: ['a-afro-praise'],
+  why: 'Much African music is not counted in four. It is felt in groups of three, twelve little pulses to a bar. Once this feel is in your body, every style in this level opens up.',
+  objective: 'Tap the 12-pulse bell pattern and the 6-pulse (6/8) feel in time with the click.',
+  theory: [
+    'Most Western pop is counted ONE two THREE four, each beat split in two. A great deal of African music splits each beat in three instead. Four beats with three pulses each makes twelve pulses to a bar: this is 12/8, and the slow worship feel is the same thing.',
+    'The 12-pulse bell pattern is one of the most widespread timelines in West and Central Africa. It sounds on pulses 1, 3, 5, 6, 8, 10 and 12 and rests on 2, 4, 7, 9 and 11: X . X . X X . X . X . X. The drums and the bass are felt against it. Assiko, a palm-wine style of Cameroon, is built around it.',
+    'Bikutsi, from the Beti people around Yaoundé, is felt in 6/8: two groups of three, ONE two three FOUR five six. It grew from a war rhythm with foot-stamping, and later guitars copied the balafon (the wooden xylophone) that carried it.',
+    'Do not count 6/8 as six slow beats. Feel two big beats, each with three small pulses. Tap your foot on ONE and FOUR.',
+    'The notes here are a starting point. Listen to real players from your region, and let your ear correct anything written on a page.'
+  ],
+  listen: [
+    { label: 'The 12-pulse bell pattern', spec: { kind: 'rhythm', pattern: twice(BELL), bpm: 80 } },
+    { label: '6/8: two groups of three', spec: { kind: 'rhythm', pattern: [1.5, 1.5, 1.5, 1.5], bpm: 90 } }
+  ],
+  play: tapEx(80, twice(BELL), 'After the count-in, tap the bell pattern: tap, tap, tap-tap, tap, tap, tap-tap-short. Keep the steady beat in your foot.', { tol: 0.14 }),
+  practice: [
+    tapEx(90, [1.5, 1.5, 1.5, 1.5, 1.5, 1.5], 'Tap the 6/8 feel: ONE (two three) FOUR (five six), three bars.', { bpb: 3, tol: 0.14 })
+  ],
+  apply: { text: 'Walk around the room with a steady step and clap the bell pattern against it. Then do it while saying the pulses: one-two-three, two-two-three, three-two-three, four-two-three. When your hands and feet disagree and still stay steady, you have it.' },
+  challenge: tapEx(96, twice(twice(BELL)), 'Challenge: tap the bell pattern four times through at 96 BPM.', { tol: 0.12 }),
+  quiz: [
+    q('How many pulses are in one bar of 12/8?', ['Twelve, in four groups of three', 'Eight', 'Four', 'Six, in six groups of one'], 0, 'Four beats, each split into three.'),
+    q('How is 6/8 felt?', ['Two big beats, each with three small pulses', 'Six equal slow beats', 'Four beats', 'Three beats'], 0, 'ONE two three FOUR five six.'),
+    q('Which Cameroonian style is built on a 6/8 war rhythm from the Beti people?', ['Bikutsi', 'Makossa', 'Highlife', 'Ballad'], 0, 'Bikutsi, from around Yaoundé.'),
+    q('What is the best final check on any pattern in this level?', ['Compare it with real players by ear', 'Trust the page only', 'Make it faster', 'Ignore the beat'], 0, 'The style lives in the playing, not the page.')
+  ]
+});
+
+FL.push({
+  id: 'f-highlife', cat: 'West African styles', title: 'Highlife: the bright guitar-style vamp', minutes: 14, req: ['f-feel'],
+  why: 'Highlife, from the Gulf of Guinea coast, shaped the guitar-led sound of much of West and Central African pop and worship music, including makossa. Its clean, bright major chords are where this style begins.',
+  objective: 'Play I – IV – V – IV in G with light, bright chords, in time.',
+  theory: [
+    'Highlife is cheerful, major, and guitar-led. The harmony is simple: mostly I, IV and V, and the tune and the rhythm do the work.',
+    'On the keyboard, play the chords in the middle of the piano, short and light, copying the guitar. Do not hold them like worship pads.',
+    'In G: G (I), C (IV), D (V). Play I – IV – V – IV, then back to I, two beats per chord.',
+    'Add your own bass line low in the left hand: the root on 1, the 5th on 3. Keep the right hand bright and the left hand steady.'
+  ],
+  listen: [{ label: 'I – IV – V – IV in G', spec: kchords([cT('G', 'major'), cT('C', 'major'), cT('D', 'major'), cT('C', 'major')], { d: 1 }) }],
+  play: cExs([cT('G', 'major', { label: 'I' }), cT('C', 'major', { label: 'IV' }), cT('D', 'major', { label: 'V' }), cT('C', 'major', { label: 'IV' })], 'Play G, C, D, C.', { range: [48, 76] }),
+  practice: [
+    pEx('fhigh-slow', 'Highlife vamp at practice tempo', [cT('G', 'major'), cT('C', 'major'), cT('D', 'major'), cT('C', 'major')], 'Two beats per chord, bright and short.', { beats: 2, ladder: [80, 96], hints: true, range: [48, 76] })
+  ],
+  apply: { text: 'Find a highlife recording from your region. Hum the guitar line, then copy its chords on your keyboard. Notice how the guitar plays short, not long.' },
+  challenge: pEx('fhigh', 'Highlife I – IV – V – IV in G and D', [cT('G', 'major'), cT('C', 'major'), cT('D', 'major'), cT('C', 'major')], 'Challenge: G, C, D, C, two beats each, no hints.', { beats: 2, ladder: [90, 104, 116], hints: false, range: [48, 76] }),
+  quiz: [
+    q('Which chords make the basic highlife vamp?', ['I, IV and V', 'Only minor chords', 'Altered chords', 'Only the 7th'], 0, 'Simple, major and bright.'),
+    q('How should the chords be played on the keyboard?', ['Short and light, like a guitar', 'Long and heavy', 'Very slowly', 'Only in the bass'], 0, 'Copy the guitar.'),
+    q('What are I, IV and V in G?', ['G, C, D', 'G, A, B', 'G, F, C', 'G, E, D'], 0, 'G, C and D.')
+  ]
+});
+
+FL.push({
+  id: 'f-makossa', cat: 'Cameroonian styles', title: 'Makossa: the Douala groove', minutes: 16, req: ['f-highlife'],
+  why: 'Makossa is Cameroon\'s own sound, born in Douala. A keyboardist who can lock into a makossa groove can play in most Cameroonian bands and churches.',
+  objective: 'Play a makossa-style vamp on I – IV – V in G with off-beat stabs, in time, with the bass leading.',
+  theory: [
+    'Makossa was created in Douala between about 1952 and 1962, drawing on older Douala styles such as ambassbey and assiko. Early makossa used just two or three chords, often in G. Highlife gave it a guitar-led structure, and finger-picked guitar became part of the sound. Funk later changed the drums and the bass.',
+    'The bass is the heart of the groove. Cameroon is known for great bass players. On the keyboard, play a moving bass line in the left hand and keep the right hand light.',
+    'The right hand plays short stabs on the off-beats, the "and" between the beats, while the bass fills the gaps. The groove is steady and four-beat, with a busy hi-hat in the drums.',
+    'The pattern here is a starting point. Check it against a recording from Douala, and change it to match what you hear.'
+  ],
+  listen: [{ label: 'G, C, D', spec: kchords([cT('G', 'major'), cT('C', 'major'), cT('D', 'major'), cT('G', 'major')], { d: 1 }) }, { label: 'Off-beat stabs', spec: { kind: 'rhythm', pattern: [1, 0.5, 0.5, 1, 1], bpm: 100 } }],
+  play: tapEx(100, [1, 0.5, 0.5, 1, 1, 1, 0.5, 0.5, 1, 1], 'Tap the starting stab pattern: tap, tap-tap, tap, tap. It lands on beat 1, then the "and" of 2.', { tol: 0.13 }),
+  practice: [
+    pEx('fmak-slow', 'Makossa vamp at practice tempo', [cT('G', 'major'), cT('C', 'major'), cT('D', 'major')], 'Two beats per chord. Short stabs, steady bass.', { beats: 2, ladder: [84, 96], hints: true, range: [48, 76] })
+  ],
+  apply: { text: 'Set the drum beat to Makossa and play G, C, D over it. Let the bass line lead. If you can hum the bass line and the stabs fit in the gaps, the groove is working.' },
+  challenge: pEx('fmak', 'Makossa G – C – D – G', [cT('G', 'major'), cT('C', 'major'), cT('D', 'major'), cT('G', 'major')], 'Challenge: G, C, D, G, two beats each, no hints.', { beats: 2, ladder: [96, 108, 120], hints: false, range: [48, 76] }),
+  quiz: [
+    q('Where did makossa come from?', ['Douala', 'Yaoundé', 'Bamenda', 'Garoua'], 0, 'It was created in Douala.'),
+    q('Which key and chord count suit early makossa?', ['Two or three chords, often in G', 'Twelve chords in F', 'Only diminished chords', 'Only one note'], 0, 'Simple harmony, rich groove.'),
+    q('Which style gave makossa its guitar-led structure?', ['Highlife', 'Opera', 'Reggae', 'Jazz'], 0, 'Highlife.'),
+    q('What does the right hand do in this groove?', ['Short off-beat stabs while the bass leads', 'Hold long chords', 'Play loud melodies all the time', 'Stay silent'], 0, 'Bass leads, stabs fill the gaps.')
+  ]
+});
+
+FL.push({
+  id: 'f-bikutsi', cat: 'Cameroonian styles', title: 'Bikutsi: the balafon line on keys', minutes: 16, req: ['f-makossa'],
+  why: 'Bikutsi gave Cameroon a driving, dancing 6/8 sound. Its signature is a fast, repeating line first played on the balafon and then copied by guitars. On the keyboard, a pentatonic figure does the same job.',
+  objective: 'Play a repeating pentatonic balafon-style figure in 6/8, over a simple C – F – G vamp.',
+  theory: [
+    'Bikutsi comes from the Beti people around Yaoundé. It is built on a 6/8 war rhythm with foot-stamping, with rattles, drums and balafon. Female choruses sing and dance, and later electric guitars, brass and keyboards joined.',
+    'The balafon line is a short figure that repeats over and over, mostly on a pentatonic scale. In C: C D E G A. The figure moves in groups of three small pulses.',
+    'Try this right-hand figure in groups of six: G A C A G E, then again. Keep the pulse steady and let the groups feel like two big beats.',
+    'The left hand plays the root of the chord on ONE and FOUR. The chords are simple: C, F and G.',
+    'This figure is a starting point. Listen to a bikutsi recording and copy the figure you actually hear.'
+  ],
+  listen: [{ label: 'The 6/8 figure on pentatonic notes', spec: { kind: 'notes', notes: ['G4', 'A4', 'C5', 'A4', 'G4', 'E4', 'G4', 'A4', 'C5', 'A4', 'G4', 'E4'], d: 0.28 } }],
+  play: seqF(['G4', 'A4', 'C5', 'A4', 'G4', 'E4'], 'Play the figure once, slowly: G, A, C, A, G, E.'),
+  practice: [
+    seqF(['G4', 'A4', 'C5', 'A4', 'G4', 'E4', 'G4', 'A4', 'C5', 'A4', 'G4', 'E4'], 'Play the figure twice in a row without stopping.'),
+    tapEx(96, [1.5, 1.5, 1.5, 1.5, 1.5, 1.5], 'Tap the 6/8 pulse again so it settles in your body.', { bpb: 3, tol: 0.14 })
+  ],
+  apply: { text: 'Set the drum beat to Bikutsi and play the figure over it. Move the figure to a different note group once you are comfortable. Then change the chord underneath: C, then F, then G.' },
+  challenge: seqF(['G4', 'A4', 'C5', 'A4', 'G4', 'E4', 'G4', 'A4', 'C5', 'A4', 'G4', 'E4', 'A4', 'C5', 'D5', 'C5', 'A4', 'G4'], 'Challenge: play the figure twice, then the lifted version, no hints.', { hints: false, maxMiss: 2 }),
+  quiz: [
+    q('Which people created bikutsi?', ['The Beti, around Yaoundé', 'The Duala, around Douala', 'The Bamileke only', 'The Fulani only'], 0, 'Beti, around Yaoundé.'),
+    q('How is bikutsi felt?', ['In 6/8, two groups of three', 'In 4/4 only', 'In 3/4 waltz time', 'Without a pulse'], 0, 'Six pulses, two big beats.'),
+    q('What instrument did the guitar line imitate?', ['The balafon', 'The violin', 'The trumpet', 'The harp'], 0, 'The balafon, a wooden xylophone.'),
+    q('Which scale do balafon-style figures often use?', ['A pentatonic scale', 'A chromatic scale', 'A whole-tone scale', 'The blues scale only'], 0, 'C D E G A in C.')
+  ]
+});
+
+FL.push({
+  id: 'f-assiko', cat: 'Cameroonian styles', title: 'Assiko: the bell and the palm-wine groove', minutes: 15, req: ['f-bikutsi'],
+  why: 'Assiko is an older Cameroonian street and palm-wine style. It shows how a simple bell pattern can hold a whole song together, and the same thinking runs through all African rhythm.',
+  objective: 'Play simple chords in 12/8 against the bell pattern, with the bass landing on the strong pulses.',
+  theory: [
+    'Assiko is a Cameroonian local form of palm-wine music. It is known for its lively 12-pulse feel, with a bell or a bottle tapping the pattern X . X . X X . X . X . X.',
+    'The bass lands on the strong pulses, the 1 and the 7. The chords answer in the gaps.',
+    'Use only two chords here: C and G. Keep the right hand short and bright. Let the bell pattern carry the groove, and play lightly under it.',
+    'The Assiko drum beat in this app is a starting point. Change it in "My own beat" until it matches the recordings you know.'
+  ],
+  listen: [{ label: 'C and G over the bell', spec: kchords([cT('C', 'major'), cT('G', 'major'), cT('C', 'major'), cT('G', 'major')], { d: 1 }) }, { label: 'The bell pattern', spec: { kind: 'rhythm', pattern: twice(BELL), bpm: 90 } }],
+  play: cExs([cT('C', 'major', { label: 'I' }), cT('G', 'major', { label: 'V' }), cT('C', 'major', { label: 'I' }), cT('G', 'major', { label: 'V' })], 'Play C, G, C, G, short and light.', { range: [48, 76] }),
+  practice: [
+    tapEx(84, twice(twice(BELL)), 'Tap the bell pattern four times, steadily.', { tol: 0.14 })
+  ],
+  apply: { text: 'Set the drum beat to Assiko. Play C and G with short chords while the bell pattern runs. Then try only the left-hand bass on the strong pulses.' },
+  challenge: pEx('fass', 'Assiko C – G – C – G', [cT('C', 'major'), cT('G', 'major'), cT('C', 'major'), cT('G', 'major')], 'Challenge: C, G, C, G, two beats each, no hints.', { beats: 2, ladder: [80, 92, 104], hints: false, range: [48, 76] }),
+  quiz: [
+    q('Assiko is a local form of what?', ['Palm-wine music', 'Opera', 'Military band music', 'Jazz fusion'], 0, 'Palm-wine music.'),
+    q('How many pulses are in the bell pattern?', ['Twelve', 'Eight', 'Five', 'Three'], 0, 'A 12-pulse cycle.'),
+    q('What should the keyboard do while the bell runs?', ['Play short, light chords in the gaps', 'Cover the bell with loud chords', 'Stay silent all the time', 'Play only one note'], 0, 'Let the bell carry the groove.')
+  ]
+});
+
+FL.push({
+  id: 'f-rumba', cat: 'Central African styles', title: 'Congolese rumba and the sebene', minutes: 16, req: ['f-assiko'],
+  why: 'Congolese rumba and soukous spread across Central Africa and are loved from Kinshasa to Douala. The sebene, the lively closing section where the guitars lock into interweaving figures, is a lesson in teamwork on the keyboard.',
+  objective: 'Play a broken-chord sebene figure over C – Am – F – G, in time.',
+  theory: [
+    'Rumba is smooth, flowing and sung. When it speeds up, the sebene section begins: the singing steps back and the guitars play repeating, interlocking figures.',
+    'The keyboard version is a broken chord, played note by note, in the right hand over a steady bass. In C: C E G E, then A C E C for Am, then F A C A, then G B D B.',
+    'Play the figure evenly, as in a flowing river. Keep the left hand on the root, with a light touch.',
+    'The chords are C, Am, F and G: I – vi – IV – V. This is the movement you will hear in countless songs.'
+  ],
+  listen: [{ label: 'C, Am, F, G', spec: kchords([cT('C', 'major'), cT('A', 'minor'), cT('F', 'major'), cT('G', 'major')], { d: 1.2 }) }],
+  play: seqF(['C4', 'E4', 'G4', 'E4', 'A4', 'C5', 'E5', 'C5'], 'Play the figure for C and Am: C E G E, then A C E C.', { range: [60, 84] }),
+  practice: [
+    seqF(['C4', 'E4', 'G4', 'E4', 'A4', 'C5', 'E5', 'C5', 'F4', 'A4', 'C5', 'A4', 'G4', 'B4', 'D5', 'B4'], 'The whole figure for C, Am, F and G.')
+  ],
+  apply: { text: 'Play the figure slowly, then a little faster each day. When it flows, add the left-hand bass. Then change the key to G and play it again.' },
+  challenge: pEx('frumba', 'Rumba C – Am – F – G', [cT('C', 'major'), cT('A', 'minor'), cT('F', 'major'), cT('G', 'major')], 'Challenge: C, Am, F, G, two beats each, no hints.', { beats: 2, ladder: [84, 96, 108], hints: false, range: [48, 76] }),
+  quiz: [
+    q('What is the sebene?', ['The lively closing section with repeating guitar figures', 'A slow introduction', 'A drum solo', 'A type of chord'], 0, 'The dance section.'),
+    q('Which chords does this lesson use?', ['C, Am, F, G', 'C, D, E, F', 'Only C', 'C, Db, Eb, F'], 0, 'I, vi, IV, V.'),
+    q('How should the broken chords sound?', ['Even and flowing', 'Loud and uneven', 'Very slow and heavy', 'Random'], 0, 'Even, like a flowing river.')
+  ]
+});
+
+FL.push({
+  id: 'f-worship', cat: 'African worship', title: 'African worship in 12/8', minutes: 16, req: ['f-rumba'],
+  why: 'Much African worship rolls in 12/8, with a leader calling and the congregation answering. Playing for it means learning to hold the groove, leave space for the call, and lift the room.',
+  objective: 'Play a slow 12/8 worship vamp on I – IV – I – V in C, with a pentatonic answer line.',
+  theory: [
+    'Slow worship in 12/8 has four big beats, each with three small pulses. Feel the three inside every beat, and the music will roll.',
+    'Call and response: the leader sings a short line, and the people answer. As the keyboard, you play space for the call and you answer, not talk over it.',
+    'Melodies in African worship are often pentatonic, with five notes to a scale. In C: C D E G A. These notes sound right over C, F and G.',
+    'Chords: C, F, C, G. Hold them softly, with the sustain pedal, and let the bass move on beat 1.',
+    'This is a framework. Real worship in your church has its own style and its own songs. Learn from them and let your ear lead.'
+  ],
+  listen: [{ label: 'Slow vamp: C, F, C, G', spec: kchords([cT('C', 'major'), cT('F', 'major'), cT('C', 'major'), cT('G', 'major')], { d: 2 }) }, { label: '12/8: four beats of three', spec: { kind: 'rhythm', pattern: Array(12).fill(1 / 3), bpm: 60 } }],
+  play: cExs([cT('C', 'major', { label: 'I' }), cT('F', 'major', { label: 'IV' }), cT('C', 'major', { label: 'I' }), cT('G', 'major', { label: 'V' })], 'Play C, F, C, G, softly.', { range: [48, 76] }),
+  practice: [
+    seqF(['E5', 'D5', 'C5', 'D5', 'E5', 'G5', 'E5'], 'Play the pentatonic answer line over a held C chord.', { range: [60, 88] }),
+    tapEx(54, Array(12).fill(1 / 3), 'Tap the 12 pulses of one bar of 12/8, evenly.', { tol: 0.12 })
+  ],
+  apply: { text: 'Ask a singer to call a short phrase and answer it with your pentatonic line. Keep it simple: three or four notes. If the congregation could sing your answer back, it is right.' },
+  challenge: pEx('fworship', 'Slow worship C – F – C – G', [cT('C', 'major'), cT('F', 'major'), cT('C', 'major'), cT('G', 'major')], 'Challenge: C, F, C, G, four beats each, no hints.', { beats: 4, ladder: [54, 62, 70], hints: false, range: [48, 76] }),
+  quiz: [
+    q('How many pulses are in each beat of 12/8?', ['Three', 'Two', 'Four', 'One'], 0, 'Four beats of three.'),
+    q('What does call and response mean?', ['The leader sings, the people answer', 'Everyone sings together', 'Only the keyboard plays', 'A fast drum solo'], 0, 'A leader and the congregation.'),
+    q('Which scale suits an African worship answer line in C?', ['C D E G A', 'C Db E F G', 'The chromatic scale', 'Only C'], 0, 'The pentatonic scale.'),
+    q('What should the keyboard do during the call?', ['Leave space', 'Play over it loudly', 'Stop the song', 'Change the key'], 0, 'Leave space, then answer.')
+  ]
+});
+
+FL.push({
+  id: 'f-capstone', cat: 'Project', title: 'African styles project: one song, three feels', minutes: 20, req: ['f-worship'],
+  why: 'A master can take one set of chords and play it as makossa, as bikutsi and as slow worship. This project shows that you understand the feel, not just the notes.',
+  objective: 'Play the same G – C – D vamp in three styles: a makossa groove, a 6/8 bikutsi feel and a slow 12/8 worship.',
+  theory: [
+    'Choose one simple progression: G, C, D, G. It works as a makossa vamp (G, C, D, with short stabs and a leading bass), as a bikutsi vamp (in 6/8 with a pentatonic figure on top) and as a slow worship vamp (in 12/8 with soft held chords).',
+    'The notes barely change. The feel changes everything: the length of each chord, the bass, the space and the speed.',
+    'Practise each feel alone for two minutes, then play them one after the other, with a short pause to reset.',
+    'Record all three and listen back. Are the three clearly different? If not, change the length of your chords first.'
+  ],
+  listen: [{ label: 'G, C, D, G', spec: kchords([cT('G', 'major'), cT('C', 'major'), cT('D', 'major'), cT('G', 'major')], { d: 1.4 }) }],
+  play: cExs([cT('G', 'major', { label: 'I' }), cT('C', 'major', { label: 'IV' }), cT('D', 'major', { label: 'V' }), cT('G', 'major', { label: 'I' })], 'Play G, C, D, G.', { range: [48, 76] }),
+  practice: [
+    pEx('fcap-mak', 'Feel 1: makossa tempo', [cT('G', 'major'), cT('C', 'major'), cT('D', 'major'), cT('G', 'major')], 'Short and steady, two beats each.', { beats: 2, ladder: [96, 108], hints: true, range: [48, 76] }),
+    pEx('fcap-wor', 'Feel 3: slow worship tempo', [cT('G', 'major'), cT('C', 'major'), cT('D', 'major'), cT('G', 'major')], 'Long and soft, four beats each.', { beats: 4, ladder: [54, 62], hints: true, range: [48, 76] })
+  ],
+  apply: { text: 'Record yourself playing the vamp in all three feels, one after the other. Play it for a teacher, a band member or someone who knows the music, and ask them to name each style by ear.' },
+  challenge: pEx('fcap', 'Three feels on G – C – D – G', [cT('G', 'major'), cT('C', 'major'), cT('D', 'major'), cT('G', 'major')], 'Challenge: G, C, D, G at three tempos, no hints.', { beats: 2, ladder: [62, 96, 112], hints: false, range: [48, 76] }),
+  quiz: [
+    q('What changes most between the three styles?', ['The feel: length, bass, space and speed', 'The notes of the chords', 'The key signature', 'Nothing'], 0, 'The feel.'),
+    q('How should each feel be practised?', ['Alone first, then one after the other', 'All at once', 'Only the fastest', 'Never'], 0, 'Separately, then together.'),
+    q('How can you test that the styles sound different?', ['Record and ask someone to name each style', 'Play louder', 'Skip the check', 'Use only one tempo'], 0, 'Ask a listener.')
+  ]
+});
+
+AF.modules = [
+  { id: 'f-core', level: 'F', title: 'The African feel', blurb: 'Twelve pulses, six pulses and the bell pattern.', lessons: ['f-feel'] },
+  { id: 'f-west', level: 'F', title: 'Highlife and makossa', blurb: 'West African highlife and the Douala groove.', lessons: ['f-highlife', 'f-makossa'] },
+  { id: 'f-cam', level: 'F', title: 'Bikutsi and assiko', blurb: 'The Beti 6/8 and the palm-wine bell groove.', lessons: ['f-bikutsi', 'f-assiko'] },
+  { id: 'f-cent', level: 'F', title: 'Rumba and African worship', blurb: 'Congolese rumba, the sebene and worship in 12/8.', lessons: ['f-rumba', 'f-worship'] },
+  { id: 'f-proj', level: 'F', title: 'African styles project', blurb: 'One song in three feels.', lessons: ['f-capstone'] }
+];
+LESSONS.push.apply(LESSONS, AF.lessons);
+MODULES.push(...AF.modules);
+LEVELS.push({ id: 'F', name: 'Level 4B', title: 'African and Cameroonian styles', goal: 'Feel and play the rhythms of Cameroon and Africa: the 12-pulse bell, makossa, bikutsi, assiko, rumba and African worship in 12/8.' });
+
 /* order the course: the instrument path first, then worship, advanced, songwriting and production, and mastery last */
-const LEVEL_ORDER = ['0', '1', '2', 'G', '3', 'H', 'W', 'A', 'S', 'P', 'M'];
+const LEVEL_ORDER = ['0', '1', '2', 'G', '3', 'H', 'W', 'A', 'F', 'M'];
 LEVELS.sort((a, b) => LEVEL_ORDER.indexOf(a.id) - LEVEL_ORDER.indexOf(b.id));
 MODULES.sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
 
