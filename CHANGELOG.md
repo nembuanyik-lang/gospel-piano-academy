@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.18.0 — Chord colour
+
+- New `Engine.dressChords`, `Engine.leftHand`, `Engine.COLOUR_LEVELS`; `voiceProgression` leaves the root and fifth out of the right hand for dressed chords. Setting `prefs.colour` ('plain' | 'gospel' | 'full') is saved and cleaned by sanitize. Used by the Songbook backing (`sbBuild`) and the Song Lab loop (`progScript`). Action `colour` in views-learn.js. Tests: unit and course.test.js.
+
 ## 2.17.0 — African and Cameroonian styles
 
 - New level F ("Level 4B", after Advanced, before Mastery): lessons f-feel, f-highlife, f-makossa, f-bikutsi, f-assiko, f-rumba, f-worship, f-capstone in five modules, each with a practice routine in routines-4.js. The first lesson needs a-afro-praise.

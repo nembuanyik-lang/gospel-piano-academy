@@ -1,8 +1,12 @@
 'use strict';
 /* ---------------------------------------------------------------- version, what's new, credits
    APP_VERSION must match "version" in package.json (a unit test checks this). */
-const APP_VERSION = '2.17.0';
+const APP_VERSION = '2.18.0';
 const CHANGES = [
+  { v: '2.18.0', title: 'Gospel chords: Plain, Gospel and Full', items: [
+    'The Songbook and the Song Lab loop have a new Chords choice. Plain keeps simple chords. Gospel plays 6th, 9th and minor 9th chords with the root in the left hand. Full adds a left-hand octave and a bass walk into the next chord, with 13th and minor 11th colours.',
+    'Your choice is saved. Listen to the same piece in all three and hear the difference.'
+  ] },
   { v: '2.17.0', title: 'New level: African and Cameroonian styles', items: [
     'Eight new piano lessons: the 12-pulse bell and 6/8 feel, highlife, makossa, bikutsi, assiko, Congolese rumba, African worship in 12/8, and a project that plays one song in three feels.',
     'Each lesson has a rhythm tap test, a chord or figure to play, a playing test, a quiz and a practice routine.',

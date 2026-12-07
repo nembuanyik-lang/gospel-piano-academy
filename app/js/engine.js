@@ -303,12 +303,49 @@ function progressionChords(keyRoot, degs, sevenths) {
   const d = diatonic(keyRoot, !!sevenths);
   return degs.map(n => d[n - 1]);
 }
+/* ---------- gospel colour: dress plain chords the way a church pianist plays them ----------
+   level 'plain'  : the chords as written
+   level 'gospel' : 6th, add9, 9th and minor 9th chords; the right hand leaves the root to the left hand
+   level 'full'   : gospel colours plus 13th on the five and minor 11th on the two, and a left-hand octave with a
+                    bass walk into the next chord (see leftHand) */
+const COLOUR_LEVELS = ['plain', 'gospel', 'full'];
+function dressChords(chs, keyRoot, level) {
+  if (level !== 'gospel' && level !== 'full') return chs;
+  const kp = pcOfName(keyRoot);
+  return chs.map(c => {
+    const iv = (pcOfName(c.root) - kp + 12) % 12;
+    let q = c.quality;
+    if (q === 'major') q = iv === 0 ? '6' : iv === 5 ? 'maj9' : iv === 7 ? (level === 'full' ? '13' : '9') : 'add9';
+    else if (q === 'minor') q = iv === 2 ? (level === 'full' ? 'm11' : 'm9') : iv === 9 ? 'm9' : 'm7';
+    else if (q === 'maj7') q = iv === 0 ? '6' : 'maj9';
+    else if (q === 'm7') q = iv === 2 ? (level === 'full' ? 'm11' : 'm9') : iv === 9 ? 'm9' : 'm7';
+    else if (q === '7') q = level === 'full' ? '13' : '9';
+    return Object.assign({}, c, { quality: q, name: chordSymbol(c.root, q), rootless: q !== c.quality });
+  });
+}
+/* left hand under the chords: the root and its octave, and (full) a half-step walk into the next root on the last half beat */
+function leftHand(chs, bpc, level) {
+  if (level !== 'gospel' && level !== 'full') return [];
+  const ev = [];
+  chs.forEach((c, i) => {
+    const t0 = i * bpc, pc = pcOfName(c.root);
+    ev.push({ t: t0, d: Math.max(0.5, bpc - (level === 'full' ? 0.6 : 0.1)), notes: [36 + pc, 48 + pc], vel: 0.6 });
+    if (level === 'full' && bpc >= 2) {
+      const nx = pcOfName(chs[(i + 1) % chs.length].root);
+      let a = 36 + ((nx + 11) % 12);
+      ev.push({ t: t0 + bpc - 0.5, d: 0.45, notes: [a], vel: 0.55 });
+    }
+  });
+  return ev;
+}
 /* voice-led right-hand voicings (close position, each chord near the last) + bass */
 function voiceProgression(chords) {
   const out = [];
   let prev = null;
   chords.forEach(ch => {
-    const base = chordMidi(ch.root, ch.quality, 4, 0);
+    let base = chordMidi(ch.root, ch.quality, 4, 0);
+    if (ch.rootless && base.length >= 4) base = base.slice(1);            // the left hand has the root
+    if (ch.rootless && base.length >= 5) { const rp = pcOfName(ch.root); base = base.filter(m => ((m - rp) % 12 + 12) % 12 !== 7); }   // and the fifth can go
     const n = base.length;
     const cands = [];
     for (let inv = 0; inv < n; inv++) {
@@ -660,7 +697,7 @@ const Engine = {
   DIA_TRIAD, DIA_SEVENTH,
   parseName, parseToken, pcOfName, midiOf, fmt, midiName, pcName, isBlack, spell,
   chordNames, chordPcs, chordSymbol, chordMidi, toneLabel, identifyChord, nameInterval, CHORD_TYPES, compareToChord, compareToVoicing,
-  scaleNotes, scaleMidis, scaleTokens, diatonic, progressionChords, voiceProgression, romanFor, numberFor,
+  scaleNotes, scaleMidis, scaleTokens, diatonic, progressionChords, voiceProgression, dressChords, leftHand, COLOUR_LEVELS, romanFor, numberFor,
   seqEvents, arpEvents, blockEvent, progEvents, toEvents, BEATS, beatEvents, humanizeDrums,
   scoreTaps, steadiness, dateStr, addDays, streak, rankFor,
   earQuestion, mulberry, pick, shuffle

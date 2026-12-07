@@ -148,3 +148,21 @@ test('the African and Cameroonian track: every lesson opens and every step draws
   }
   assert.deepEqual(errors, []);
 });
+
+test('chord colour: the Songbook and the Song Lab loop play dressed chords and the choice is saved', async () => {
+  const { page, errors } = await open();
+  const r = await page.evaluate(() => {
+    const song = App.SONGBOOK[0], out = {};
+    out.plain = sbBuild(song).chs.map(c => c.name).join(' ');
+    ACTIONS.colour({ dataset: { v: 'gospel' } });
+    out.gospel = sbBuild(song).chs.map(c => c.name).join(' ');
+    out.saved = window.__gpa.S().prefs.colour;
+    ACTIONS.colour({ dataset: { v: 'full' } });
+    out.full = sbBuild(song).backing.length > sbBuild(Object.assign({}, song)).chs.length;
+    ACTIONS.colour({ dataset: { v: 'bogus' } });
+    out.after = window.__gpa.S().prefs.colour;
+    return out;
+  });
+  assert.notEqual(r.plain, r.gospel); assert.match(r.gospel, /6|9/); assert.equal(r.saved, 'gospel'); assert.equal(r.full, true); assert.equal(r.after, 'full');
+  assert.deepEqual(errors, []);
+});

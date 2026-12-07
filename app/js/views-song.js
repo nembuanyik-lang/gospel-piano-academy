@@ -3,9 +3,15 @@
 const sl = { key: 'C', degs: [1, 5, 6, 4], pid: 'I-V-vi-IV', sev: false, style: 'groove', bpm: 80, beat: 'none', swing: 0, grid: defGrid() };
 function defGrid() { const z = () => new Array(16).fill(0), g = { k: z(), s: z(), h: z(), o: z() }; [0, 8].forEach(i => { g.k[i] = 1; }); [4, 12].forEach(i => { g.s[i] = 1; }); for (let i = 0; i < 16; i += 2) g.h[i] = 1; return g; }
 function progScript(key, degs, sev, style, bpm, bt) {
-  const chs = E.progressionChords(key, degs, sev), voiced = E.voiceProgression(chs);
-  const events = E.progEvents(voiced, style, 4).concat(E.beatEvents(bt, degs.length));
+  const lvl = (S.prefs && S.prefs.colour) || 'plain';
+  const chs = E.dressChords(E.progressionChords(key, degs, sev), key, lvl), voiced = E.voiceProgression(chs);
+  const events = E.progEvents(voiced, style, 4).concat(E.leftHand(chs, 4, lvl), E.beatEvents(bt, degs.length));
   return { chs, voiced, script: { events, bpm, total: degs.length * 4 } };
+}
+/* Plain / Gospel / Full: how richly the backing chords are played (saved in the settings) */
+function colourSeg() {
+  const cur = (S.prefs && S.prefs.colour) || 'plain', L = { plain: 'Plain', gospel: 'Gospel', full: 'Full' };
+  return '<div class="row wrap" style="margin:.5rem 0"><span class="tiny">Chords</span><div class="seg" role="group" aria-label="Chord colour">' + E.COLOUR_LEVELS.map(k => '<button type="button" data-act="colour" data-v="' + k + '"' + (k === cur ? ' class="on"' : '') + '>' + L[k] + '</button>').join('') + '</div></div><p class="tiny">Plain: simple chords. Gospel: 6th, 9th and minor 9th chords with the root in the left hand. Full: adds a left-hand octave and a bass walk into the next chord.</p>';
 }
 function gridCard() {
   const rows = [['k', 'Kick'], ['s', 'Snare'], ['h', 'Hi-hat'], ['o', 'Open hat']];
@@ -105,8 +111,9 @@ function sbBuild(song) {
     bars[b].cols.push(col); cursor = n.t + d;
   });
   addRests(total);
-  const chs = E.progressionChords(key, song.degs, !!song.sev), voiced = E.voiceProgression(chs);
-  const backing = E.progEvents(voiced, song.style || 'pulse', bpb);
+  const lvl = (S.prefs && S.prefs.colour) || 'plain';
+  const chs = E.dressChords(E.progressionChords(key, song.degs, !!song.sev), key, lvl), voiced = E.voiceProgression(chs);
+  const backing = E.progEvents(voiced, song.style || 'pulse', bpb).concat(E.leftHand(chs, bpb, lvl));
   bars.forEach((b, i) => { if (b.cols.length) { b.cols[0].label = fmt(chs[i].name); b.cols[b.cols.length - 1].bar = true; } });
   /* global column index (the staff draws columns in order, line by line) */
   let g = 0; bars.forEach(b => { b.cols.forEach((c, k) => { c.g = g++; }); });
@@ -150,7 +157,7 @@ function mountSongPlay(host, M) {
   let mode = 'learn', speed = 1, running = false, hints = true, handle = null, raf = 0, idx = 0, miss = 0;
   const cleanups = [];
   host.innerHTML =
-    '<div class="row wrap"><span class="tag">Key of ' + esc(fmt(song.key)) + '</span><span class="tag">' + M.bpb + '/4</span><span class="tag mono" id="sbbpm"></span></div>' +
+    colourSeg() + '<div class="row wrap"><span class="tag">Key of ' + esc(fmt(song.key)) + '</span><span class="tag">' + M.bpb + '/4</span><span class="tag mono" id="sbbpm"></span></div>' +
     '<div class="seg" role="group" aria-label="Mode" style="margin:.6rem 0"><button type="button" data-sb="mode" data-v="listen">Listen</button><button type="button" data-sb="mode" data-v="learn">Learn</button><button type="button" data-sb="mode" data-v="along">Play along</button></div>' +
     '<p class="tiny" id="sbhelp"></p>' +
     '<div class="vstaff sb-sheet">' + sbSheetHtml(M) + '</div><div class="vpiano"></div>' +
@@ -285,7 +292,7 @@ function viewSong() {
     '<label class="field"><span>Tempo <b id="slbpmv" class="mono">' + sl.bpm + '</b> BPM</span><input type="range" id="slbpm" min="50" max="180" value="' + sl.bpm + '" data-bind="slbpm"></label>' +
     '<label class="field"><span>Drum beat</span>' + selectHtml('slbeat', Object.keys(E.BEATS).map(k => [k, E.BEATS[k].label]), sl.beat, 'slbeat') + '</label>' +
     '<label class="field"><span>Swing (looser feel)</span><input type="range" id="slswing" min="0" max="60" value="' + sl.swing + '" data-bind="slswing"></label></div>' +
-    '<label class="switch"><input type="checkbox" id="slsev" data-bind="slsev"' + (sl.sev ? ' checked' : '') + '><span>Use 7th chords</span></label>' + soundPicker() +
+    colourSeg() + '<label class="switch"><input type="checkbox" id="slsev" data-bind="slsev"' + (sl.sev ? ' checked' : '') + '><span>Use 7th chords</span></label>' + soundPicker() +
     '<div id="slcards">' + chordCards(ps.chs, -1) + '</div><div id="slkb"></div><p class="tiny" id="slbass">Bass note under each chord is its root. Right hand moves by the shortest path (voice leading).</p>' +
     '<div class="row wrap"><button class="btn primary lg" type="button" id="slplay" data-act="slplay">' + icon('play') + 'Play loop</button></div><p class="muted">' + esc(note) + '</p></section>' +
     (sl.beat === 'custom' ? gridCard() : '') + '<section class="card"><h3>Build your own</h3><p class="muted">Tap the chords of ' + esc(fmt(sl.key)) + ' major in the order you want, up to eight.</p><div class="chips">' + diat.map(c => '<button type="button" class="chip-btn" data-act="sladd" data-d="' + c.deg + '"><b class="mono">' + esc(c.name) + '</b><span>' + esc(c.roman) + '</span></button>').join('') + '</div><div class="row wrap"><button class="btn ghost sm" data-act="slundo">Remove last</button><button class="btn ghost sm" data-act="slclear">Clear</button></div></section>' +

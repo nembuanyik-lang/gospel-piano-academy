@@ -424,3 +424,19 @@ test('vocal: the state cleaner keeps levels, checkpoints and song marks and drop
   assert.equal(out.voice.start, 6); assert.deepEqual(Object.keys(out.voice.check), ['L2']);
   assert.deepEqual(out.voice.songs, { 'sb-morning': 88 }); assert.deepEqual(out.voice.best, { cresc: 70 });
 });
+
+test('gospel colour: plain keeps the chords, gospel and full dress them, the right hand leaves the root', () => {
+  const key = 'G', plain = Engine.progressionChords(key, [1, 5, 6, 4], false);
+  assert.equal(Engine.dressChords(plain, key, 'plain'), plain);
+  const g = Engine.dressChords(plain, key, 'gospel'), f = Engine.dressChords(plain, key, 'full');
+  assert.deepEqual(g.map(c => c.name), ['G6', 'D9', 'Em9', 'Cmaj9']);
+  assert.equal(f[1].name, 'D13');
+  Engine.voiceProgression(g).forEach((v, i) => {
+    const rp = Engine.pcOfName(g[i].root);
+    assert.ok(v.rh.every(m => ((m - rp) % 12 + 12) % 12 !== 0), 'no root in the right hand: ' + g[i].name);
+    assert.ok(v.rh.length >= 3);
+  });
+  assert.equal(Engine.leftHand(plain, 4, 'plain').length, 0);
+  assert.equal(Engine.leftHand(g, 4, 'gospel').length, 4);
+  assert.equal(Engine.leftHand(f, 4, 'full').length, 8);
+});

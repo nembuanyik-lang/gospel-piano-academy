@@ -67,6 +67,7 @@ function cleanState(raw, ctx) {
   if (out.prefs) {
     const p = out.prefs;
     ['names', 'sound', 'midi', 'stage'].forEach(b => { if (p[b] !== undefined && typeof p[b] !== 'boolean') delete p[b]; });
+    if (p.colour !== undefined && ['plain', 'gospel', 'full'].indexOf(p.colour) < 0) delete p.colour;
     if (p.speed !== undefined && p.speed !== 'slow' && p.speed !== 'normal') delete p.speed;
     if (p.dailyMin !== undefined && DAILY.indexOf(p.dailyMin) < 0) delete p.dailyMin;
     if (p.instrument !== undefined && ctx.instruments && ctx.instruments.indexOf(p.instrument) < 0) delete p.instrument;

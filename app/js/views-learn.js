@@ -120,6 +120,7 @@ function mountLearn(root) {
 }
 
 const LEARN_ACTIONS = {
+  colour: el => { const v = el.dataset.v; if (!E.COLOUR_LEVELS.includes(v)) return; S.prefs.colour = v; touch(); render(); },
   learnseg: el => { const L = learnUi(), i = +el.dataset.i, g = L.segs[i]; if (!g) return; L.sel = i; if (learnMem.audio) learnMem.audio.currentTime = g.t; render(); },
   learnback: () => { if (learnMem.audio) learnMem.audio.currentTime = Math.max(0, learnMem.audio.currentTime - 5); },
   learnfwd: () => { if (learnMem.audio) learnMem.audio.currentTime = Math.min(learnMem.audio.duration || 1e9, learnMem.audio.currentTime + 5); },
